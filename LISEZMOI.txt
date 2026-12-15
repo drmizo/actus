@@ -1,0 +1,8 @@
+خطوات النشر (كلشي من موقع GitHub، بلا تثبيت):
+1) دير حساب فـ github.com، ثم New repository: سميه actus، خليه Public، ثم Create.
+2) فالمستودع: Add file > Upload files، وجر ليه كل محتوى هاد الدوسي (بما فيها دوسي .github)، ثم Commit changes.
+   إلا ما تحملش دوسي .github: Add file > Create new file، سمي الملف  .github/workflows/update.yml  والصق فيه محتوى الملف ديالو.
+3) Settings > Pages > Source: اختار "GitHub Actions".
+4) Actions > update > Run workflow. تسنى دقيقتين/3.
+5) الرابط: https://اسم-الحساب.github.io/actus/
+كل 10 دقايق السيرفر كيجيب الفلوات ويحدث feeds.json، والتطبيق كيقراه.

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>Actus Maroc &amp; Monde — Dernières minutes</title>
+<style>
+:root{--bg:#f4f5f8;--card:#fff;--txt:#141821;--mut:#667085;--line:#e4e7ec;--acc:#1d4ed8;--accsoft:#e8eefc;--chip:#fff;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05);--live:#e11d48}
+body[data-tab="mafr"]{--acc:#c1272d;--accsoft:#fbe9ea}
+body[data-tab="maar"]{--acc:#0b7a4b;--accsoft:#e3f4ec}
+body[data-tab="local"]{--acc:#b45309;--accsoft:#fdf0e1}
+@media (prefers-color-scheme:dark){
+:root{--bg:#0e1116;--card:#171b23;--txt:#eef1f6;--mut:#9aa4b5;--line:#2a303c;--chip:#171b23;--shadow:none;--acc:#6b93ff;--accsoft:#1c2640}
+body[data-tab="mafr"]{--acc:#ff6b70;--accsoft:#3a1d20}
+body[data-tab="maar"]{--acc:#3ecf8e;--accsoft:#12301f}
+body[data-tab="local"]{--acc:#f5a04a;--accsoft:#3a2a14}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px 56px}
+
+/* bandeau dernière minute */
+#tick{background:#111827;color:#fff;display:flex;align-items:stretch;overflow:hidden;font-size:14px;height:38px}
+#tick[hidden]{display:none}
+.tk-label{background:var(--live);font-weight:800;letter-spacing:.6px;font-size:12px;display:flex;align-items:center;gap:7px;padding:0 14px;white-space:nowrap;z-index:2}
+.tk-label i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.tk-wrap{flex:1;overflow:hidden;position:relative;direction:ltr}
+.tk-track{display:inline-flex;white-space:nowrap;height:38px;align-items:center;animation:tk var(--d,80s) linear infinite}
+.tk-wrap:hover .tk-track{animation-play-state:paused}
+.tk-i{padding:0 26px;position:relative;opacity:.95}
+.tk-i:hover{text-decoration:underline}
+.tk-i::after{content:"●";position:absolute;inset-inline-end:-3px;font-size:7px;top:50%;transform:translateY(-50%);color:var(--live)}
+body.rtl .tk-track{animation-name:tkr;direction:rtl}
+@keyframes tk{to{transform:translateX(-50%)}}
+@keyframes tkr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){.tk-track,.tk-label i,.sk{animation:none}}
+
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 12px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h1{margin:0;font-size:28px;font-weight:800;letter-spacing:-.6px}
+h1 b{color:var(--acc)}
+.date{color:var(--mut);font-size:13.5px;text-transform:capitalize}
+.hr{display:flex;align-items:center;gap:12px}
+#upd{color:var(--mut);font-size:12.5px;text-align:end}
+button{cursor:pointer}
+button.main{border:0;background:var(--acc);color:#fff;font-weight:700;border-radius:10px;padding:9px 16px}
+button.main:disabled{opacity:.6;cursor:wait}
+button.main:hover:not(:disabled){filter:brightness(1.08)}
+
+nav#tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 16px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:10}
+nav#tabs::-webkit-scrollbar{display:none}
+nav#tabs button{border:0;background:transparent;color:var(--mut);font-weight:700;padding:13px 18px;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+nav#tabs button:hover{color:var(--txt)}
+nav#tabs button.on{color:var(--txt);border-bottom-color:var(--acc)}
+
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools .sb{flex:1;min-width:210px;position:relative}
+.tools input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;outline:none}
+.tools input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:transparent;padding:9px 15px;font-weight:600;font-size:14px;color:var(--mut)}
+.seg button.on{background:var(--acc);color:#fff}
+.chips{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chips button{flex:none;border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:500;white-space:nowrap}
+.chips button:hover{border-color:var(--acc)}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+#msg{color:var(--mut);font-size:13px;margin:0 0 10px;min-height:0}
+#msg:empty{display:none}
+
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:18px;margin-bottom:20px;align-items:start}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;align-self:stretch}
+.hero.noimg{background:linear-gradient(160deg,var(--accsoft),var(--card) 70%);border-top:4px solid var(--acc)}
+.hero.noimg h2{font-size:32px}
+.hero .im{aspect-ratio:16/8.5;background:#2b3140}
+.hero .tx{padding:18px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1;justify-content:center}
+.hero h2{margin:0;font-size:27px;line-height:1.3;letter-spacing:-.3px}
+.hero h2 a:hover,.card h3 a:hover,.live a:hover{color:var(--acc)}
+.im{overflow:hidden;background:#2b3140}
+.im.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accsoft),var(--line))}
+.im.ph::after{content:attr(data-l);font-size:56px;font-weight:800;color:var(--acc);opacity:.45}
+.hero .im.ph{aspect-ratio:16/8.5}
+.live .th{flex:none;width:88px;height:62px;border-radius:8px;overflow:hidden;background:var(--line)}
+.live .th img{width:100%;height:100%;object-fit:cover;display:block}
+.im img{width:100%;height:100%;object-fit:cover;display:block}
+.chips button span[data-del]{margin-inline-start:6px;opacity:.6;font-weight:800}
+.chips button span[data-del]:hover{opacity:1}
+.live{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px 16px 8px}
+.live h4{margin:0;padding:12px 0 8px;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--live);display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--live)}
+.live h4 i{width:8px;height:8px;border-radius:50%;background:var(--live);animation:pulse 1.4s infinite}
+.live ul{list-style:none;margin:0;padding:0}
+.live li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.live li:last-child{border-bottom:0}
+.live time{flex:none;width:46px;font-weight:800;font-size:13px;color:var(--acc);padding-top:2px;font-variant-numeric:tabular-nums}
+.live a{font-weight:600;line-height:1.38;display:block}
+.live .s{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card .im{height:155px}
+.card .tx{padding:14px 15px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:17px;line-height:1.4}
+.sn{color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;color:var(--mut)}
+.src{font-weight:700;color:var(--acc)}
+.nb{background:var(--live);color:#fff;border-radius:6px;padding:1px 7px;font-weight:800;font-size:11px;letter-spacing:.4px}
+.cv{background:var(--accsoft);color:var(--acc);border-radius:6px;padding:1px 7px;font-weight:700;font-size:11.5px}
+.more{display:block;margin:22px auto 0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 28px;font-weight:700}
+.more:hover{border-color:var(--acc);color:var(--acc)}
+.empty{padding:50px 20px;text-align:center;color:var(--mut)}
+.sk{height:250px;border-radius:14px;background:linear-gradient(90deg,var(--card) 25%,var(--line) 50%,var(--card) 75%);background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+footer{margin-top:34px;text-align:center;color:var(--mut);font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.hero h2{font-size:22px}}
+@media(max-width:560px){header{flex-wrap:nowrap;align-items:flex-start}.brand{flex:1;min-width:0;row-gap:0}.date{flex-basis:100%}.hr{flex:none}h1{font-size:23px}.hero .tx{padding:14px 16px 18px}#upd{display:none}nav#tabs button{padding:12px 14px;font-size:14px}}
+.chips button span[data-edit]{margin-inline-start:8px;opacity:.6;font-weight:800}
+.chips button span[data-edit]:hover{opacity:1}
+.ov{position:fixed;inset:0;background:rgba(10,14,22,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:14px}
+.md{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:16px;width:min(720px,100%);max-height:92vh;overflow:auto;padding:20px 22px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.md h3{margin:0 0 6px;font-size:20px}
+.md>label{display:block;margin:14px 0 6px;font-weight:700;font-size:14px}
+.md small{font-weight:400;color:var(--mut)}
+.md input[type=text],.md input:not([type]),.md input[type=search]{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;outline:none}
+.md input:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--accsoft)}
+.kr{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.kr input[data-i]{flex:1}
+.kr .gl{display:flex;align-items:center;gap:3px;font-weight:700;font-size:12.5px;color:var(--mut);cursor:pointer}
+.kr button.x,button.sm{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-weight:700}
+.kr button.x:hover{border-color:var(--live);color:var(--live)}
+button.sm:hover{border-color:var(--acc);color:var(--acc)}
+.fl{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+.fl details{border-bottom:1px solid var(--line)}
+.fl details:last-child{border-bottom:0}
+.fl summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;background:var(--bg)}
+.fl summary em{font-style:normal;color:var(--mut);font-weight:600;font-size:12.5px}
+.fl .gb{margin-inline-start:auto;display:flex;gap:6px}
+.fl .gb button{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:2px 8px;font-size:12px}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:2px 10px;padding:8px 12px}
+.fg label{display:flex;align-items:center;gap:6px;font-size:13.5px;cursor:pointer;padding:2px 0}
+.ac{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.ac button:not(.main){border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 16px;font-weight:600}
+#splash{position:fixed;inset:0;z-index:1000;background:#05070f;color:#dff6ff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Naskh Arabic",Tahoma,sans-serif;transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+#splash.out{opacity:0;transform:scale(1.06);filter:blur(6px);pointer-events:none}
+#splash canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#splash::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at 50% 45%,rgba(5,7,15,0) 0%,rgba(5,7,15,.55) 55%,rgba(5,7,15,.95) 100%),repeating-linear-gradient(0deg,rgba(120,220,255,.04) 0 1px,transparent 1px 3px);pointer-events:none}
+#splash::after{content:"";position:absolute;left:0;right:0;height:140px;z-index:1;background:linear-gradient(180deg,transparent,rgba(0,229,255,.10),transparent);animation:sscan 4.5s linear infinite;pointer-events:none}
+@keyframes sscan{from{top:-140px}to{top:100%}}
+.sp-box{position:relative;z-index:2;width:min(640px,92vw);text-align:center;padding:26px 22px}
+.sp-ring{width:112px;height:112px;margin:0 auto 22px;position:relative}
+.sp-ring i{position:absolute;inset:0;border-radius:50%;border:2px solid transparent}
+.sp-ring i:nth-child(1){border-top-color:#00e5ff;border-bottom-color:#00e5ff;animation:sspin 2.4s linear infinite;box-shadow:0 0 22px rgba(0,229,255,.45)}
+.sp-ring i:nth-child(2){inset:12px;border-left-color:#ff2bd6;border-right-color:#ff2bd6;animation:sspin 3.2s linear infinite reverse;box-shadow:0 0 18px rgba(255,43,214,.4)}
+.sp-ring i:nth-child(3){inset:26px;border-top-color:#9dff6a;animation:sspin 1.6s linear infinite}
+.sp-ring b{position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle,#fff,#00e5ff 45%,transparent 70%);animation:spulse 1.8s ease-in-out infinite}
+@keyframes sspin{to{transform:rotate(360deg)}}
+@keyframes spulse{50%{transform:scale(.55);opacity:.6}}
+.sp-t{font-size:clamp(26px,6vw,44px);font-weight:900;letter-spacing:1.5px;margin:0;background:linear-gradient(90deg,#00e5ff,#fff 45%,#ff2bd6);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(0,229,255,.25)}
+.sp-s{margin:8px 0 4px;font-size:15px;color:#9fdcff;letter-spacing:.4px}
+.sp-w{margin:0 0 20px;font-size:17px;font-weight:700;color:#fff}
+.sp-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;box-shadow:0 0 0 1px rgba(0,229,255,.25)}
+.sp-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#00e5ff,#7b5cff,#ff2bd6);box-shadow:0 0 14px rgba(0,229,255,.8);transition:width .35s ease}
+.sp-row{display:flex;justify-content:space-between;margin:8px 2px 0;font-size:12.5px;color:#7fc4e6;font-variant-numeric:tabular-nums}
+.sp-st{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.sp-st span{font-size:12.5px;padding:4px 11px;border-radius:99px;border:1px solid rgba(0,229,255,.28);color:#8fcbe8;background:rgba(0,229,255,.06);transition:.3s}
+.sp-st span.run{border-color:#ff2bd6;color:#ffd1f6;box-shadow:0 0 12px rgba(255,43,214,.35);animation:spulse2 1.2s ease-in-out infinite}
+.sp-st span.ok{border-color:#9dff6a;color:#d9ffc4;background:rgba(157,255,106,.1)}
+.sp-st span.ok::before{content:"✓ "}
+@keyframes spulse2{50%{opacity:.55}}
+.sp-log{height:18px;margin:10px 0 0;font:12.5px/18px ui-monospace,Menlo,Consolas,monospace;color:#00e5ff;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-skip{margin-top:16px;opacity:0;pointer-events:none;border:1px solid rgba(0,229,255,.5);background:rgba(0,229,255,.08);color:#dff6ff;border-radius:10px;padding:9px 22px;font-weight:700;cursor:pointer;transition:opacity .6s}
+.sp-skip.on{opacity:1;pointer-events:auto}
+.sp-skip:hover{background:rgba(0,229,255,.22)}
+@media (prefers-reduced-motion:reduce){#splash::after,.sp-ring i,.sp-ring b,.sp-st span.run{animation:none}}
+</style>
+</head>
+<body data-tab="world">
+<div id="splash" dir="rtl" role="status" aria-live="polite">
+ <canvas id="spC"></canvas>
+ <div class="sp-box">
+  <div class="sp-ring"><i></i><i></i><i></i><b></b></div>
+  <h2 class="sp-t">ACTUS MAROC &amp; MONDE</h2>
+  <p class="sp-s" dir="ltr">AI · NEWS · SIGNAL · FEEDS · 2026</p>
+  <p class="sp-w">المرجو الانتظار… جارٍ تحميل الأخبار <span dir="ltr" style="color:#9fdcff;font-weight:600">Veuillez patienter</span></p>
+  <div class="sp-bar"><i id="spB"></i></div>
+  <div class="sp-row" dir="ltr"><span id="spP">0%</span><span id="spN">0 / 0</span></div>
+  <div class="sp-st" id="spS"></div>
+  <div class="sp-log" id="spL" dir="ltr"></div>
+  <button class="sp-skip" id="spK" type="button">تخطي · Passer</button>
+ </div>
+</div>
+<div id="tick" hidden><div class="tk-label"><i></i><span id="tkl">À L’INSTANT</span></div><div class="tk-wrap"><div class="tk-track" id="tkt"></div></div></div>
+<div class="wrap">
+ <header>
+  <div class="brand"><h1>Actus <b>Maroc &amp; Monde</b></h1><span class="date" id="dt"></span></div>
+  <div class="hr"><div id="upd"></div><button class="main" id="bRef">↻</button></div>
+ </header>
+ <nav id="tabs" role="tablist"></nav>
+ <main id="view">
+  <div class="tools">
+   <div class="sb"><input id="q" type="search" autocomplete="off"></div>
+   <div class="seg" id="sort"></div>
+  </div>
+  <div class="chips" id="regs"></div>
+  <p id="msg"></p>
+  <div id="out"></div>
+ </main>
+ <footer>Chaque titre renvoie vers l’article original de l’éditeur.</footer>
+</div>
+
+<script>
+/* ===================== CONFIGURATION ===================== */
+const SHOW_SOURCE = true;                       /* nom discret du média sous chaque titre (false = masqué) */
+const MAX_AGE_H = {world: 24, mafr: 24, maar: 24, local: 48, veille: 24};   /* âge max des actus affichées */
+const REFRESH_MIN = 3;                          /* actualisation automatique */
+const CONCURRENCY = 6;                          /* flux chargés en parallèle */
+const PAGE = 24;                                /* cartes ajoutées par clic sur « Voir plus » */
+const FRESH_MIN = 45;                           /* badge NOUVEAU : moins de X minutes */
+
+const F = (id, name, w, ...urls) => ({id, name, w, urls});
+const G = (id, name, url) => ({id, name, w:5, g:true, urls:[url]});
+
+const TABS = {
+  world: {
+    label: '🌍 Monde', lang: 'fr', dir: 'ltr', regions: false,
+    feeds: [
+      F('lemonde','Le Monde',10,'https://www.lemonde.fr/international/rss_full.xml','https://www.lemonde.fr/rss/une.xml'),
+      F('france24','France 24',9,'https://www.france24.com/fr/rss'),
+      F('rfi','RFI',9,'https://www.rfi.fr/fr/rss'),
+      F('franceinfo','franceinfo',9,'https://www.francetvinfo.fr/monde.rss'),
+      F('figaro','Le Figaro',8,'https://www.lefigaro.fr/rss/figaro_international.xml'),
+      F('liberation','Libération',8,'https://www.liberation.fr/arc/outboundfeeds/rss-all/collection/accueil-une/?outputType=xml','http://rss.liberation.fr/rss/latest/'),
+      F('euronews','Euronews',8,'https://fr.euronews.com/rss?level=theme&name=news','http://feeds.feedburner.com/euronews/fr/home/'),
+      F('bbc','BBC Afrique',8,'https://feeds.bbci.co.uk/afrique/rss.xml'),
+      F('lepoint','Le Point',8,'https://www.lepoint.fr/monde/rss.xml'),
+      F('lexpress','L’Express',8,'https://www.lexpress.fr/rss/acturss.xml'),
+      F('lesechos','Les Echos',8,'https://services.lesechos.fr/rss/les-echos-monde.xml'),
+      F('leparisien','Le Parisien',7,'https://feeds.leparisien.fr/leparisien/rss'),
+      F('nouvelobs','L’Obs',7,'http://www.nouvelobs.com/monde/rss.xml','https://www.nouvelobs.com/depeche/rss.xml'),
+      F('ouestfr','Ouest-France',7,'https://www.ouest-france.fr/rss-en-continu.xml'),
+      F('tv5','TV5MONDE',7,'https://information.tv5monde.com/rsstaxo/all'),
+      F('trt','TRT Français',6,'https://www.trtfrancais.com/feed/rss.xml'),
+      F('rtbf','RTBF Info',7,'http://rss.rtbf.be/article/rss/highlight_rtbfinfo_info-monde.xml'),
+      F('lalibre','La Libre',6,'https://www.lalibre.be/arc/outboundfeeds/rss/section/international/?outputType=xml'),
+      F('ledevoir','Le Devoir',6,'https://www.ledevoir.com/rss/section/monde.xml?id=76'),
+      F('jeuneafr','Jeune Afrique',7,'http://feeds2.feedburner.com/feedsportal/ja_actu','https://www.jeuneafrique.com/feed/'),
+      F('courrier','Courrier international',7,'https://www.courrierinternational.com/feed/all/rss.xml'),
+      G('gnworld','Google Actualités','https://news.google.com/rss/headlines/section/topic/WORLD?hl=fr&gl=FR&ceid=FR:fr')
+    ]
+  },
+  mafr: {
+    label: '🇲🇦 Maroc · Français', lang: 'fr', dir: 'ltr', regions: true,
+    feeds: [
+      F('hesfr','Hespress FR',10,'https://fr.hespress.com/feed'),
+      F('le360fr','Le360',10,'https://fr.le360.ma/rss','https://fr.le360.ma/feed'),
+      F('medias24','Médias24',9,'http://medias24.com/feed/','https://medias24.com/feed/'),
+      F('lematin','Le Matin',9,'https://lematin.ma/rss','https://lematin.ma/feed'),
+      F('h24','H24info',8,'https://www.h24info.ma/feed/'),
+      F('telquel','TelQuel',8,'https://telquel.ma/feed'),
+      F('yabiladi','Yabiladi',8,'http://www.yabiladi.com/rss/'),
+      F('lopinion','L’Opinion',8,'https://www.lopinion.ma/xml/syndication.rss'),
+      F('libema','Libération Maroc',7,'https://www.libe.ma/xml/syndication.rss'),
+      F('mapfr','MAP Express',8,'https://www.mapexpress.ma/feed/'),
+      F('lesiteinfo','LeSiteinfo',8,'https://www.lesiteinfo.com/feed/'),
+      F('ledesk','Le Desk',7,'https://ledesk.ma/feed'),
+      F('lebrief','Lebrief',7,'https://www.lebrief.ma/feed/'),
+      F('leco','L’Economiste',7,'https://www.leconomiste.com/rss.xml','https://www.leconomiste.com/feed'),
+      F('aujourd','Aujourd’hui le Maroc',7,'https://aujourdhui.ma/feed'),
+      F('barlafr','Barlamane FR',6,'http://www.barlamane.com/fr/feed/'),
+      F('atlasinfo','Atlasinfo',6,'https://atlasinfo.fr/feed'),
+      F('hibafr','Hibapress FR',6,'https://fr.hibapress.com/feed'),
+      F('lareleve','La Relève',5,'https://lareleve.ma/feed/'),
+      F('media7','Media7',5,'https://fr.media7.ma/feed/'),
+      F('reporter','Le Reporter',5,'https://www.lereporter.ma/feed/'),
+      F('labass','Labass',5,'https://labass.net/feed'),
+      F('albayane','Al Bayane',5,'http://albayane.press.ma/feed'),
+      F('lnt','La Nouvelle Tribune',5,'https://lnt.ma/feed/'),
+      F('mardipl','Maroc Diplomatique',5,'https://maroc-diplomatique.net/feed/'),
+      G('gnmafr','Google Actualités','https://news.google.com/rss?hl=fr&gl=MA&ceid=MA:fr')
+    ]
+  },
+  maar: {
+    label: '🇲🇦 المغرب · العربية', lang: 'ar', dir: 'rtl', regions: true,
+    feeds: [
+      F('hesar','هسبريس',10,'https://www.hespress.com/feed'),
+      F('le360ar','لو360',10,'https://ar.le360.ma/rss','https://ar.le360.ma/feed'),
+      F('alyaoum','اليوم 24',9,'http://feeds.feedburner.com/alyaoum24/hRnQ','https://alyaoum24.com/feed'),
+      F('hiba','هبة بريس',8,'https://ar.hibapress.com/feed','http://feedmix.novaclic.com/atom2rss.php?source=https%3A%2F%2Far.hibapress.com%2Ffeed'),
+      F('goud','goud.ma',8,'https://www.goud.ma/feed'),
+      F('akhbarona','أخبارنا',8,'https://www.akhbarona.com/feed/index.rss','https://www.akhbarona.com/feed'),
+      F('al3omk','العمق المغربي',8,'https://al3omk.com/feed'),
+      F('rue20','زنقة 20',8,'https://rue20.com/feed'),
+      F('achkayen','آشكاين',8,'https://www.achkayen.com/feed'),
+      F('kifache','كيفاش',7,'https://kifache.com/feed'),
+      F('assabah','الصباح',7,'https://assabah.ma/feed'),
+      F('almassae','المساء',7,'https://almassae.com/?feed=rss2'),
+      F('assahifa','الصحيفة',7,'https://www.assahifa.com/feed/'),
+      F('barlaman','برلمان.كوم',7,'https://www.barlamane.com/feed/'),
+      F('lakome','لكم',7,'https://lakome2.com/feed','http://feedmix.novaclic.com/atom2rss.php?source=http%3A%2F%2Fwww.lakome2.com%2Ffeed'),
+      F('alakhbar','الأخبار',7,'https://www.alakhbar.press.ma/feed'),
+      F('lesitear','لوسيت أنفو',7,'https://ar.lesiteinfo.com/feed'),
+      F('alalamma','العالم 24',6,'https://www.alalam.ma/xml/syndication.rss','https://alalam24.press.ma/feed/'),
+      F('daily24','دايلي24',6,'https://daily24.ma/feed'),
+      F('madar21','مدار21',6,'https://madar21.com/feed'),
+      F('badil','بديل',6,'http://www.badil.info/feed/'),
+      F('alousboue','الأسبوع الصحفي',6,'https://www.alousboue.ma/feed/'),
+      F('alnahar','النهار المغربية',6,'https://www.alnahar.ma/feed'),
+      F('dispress','ديسبريس',6,'https://www.dispress.ma/feed'),
+      F('cawalisse','كواليس اليوم',6,'https://www.cawalisse.com/feed/'),
+      F('anbaa','أنباء إكسبريس',5,'https://anbaaexpress.ma/feed/'),
+      F('alyaoum7','اليوم السابع',5,'https://www.alyaoum7.ma/feed'),
+      F('chamaly','شمالي',5,'https://chamaly.ma/feed/'),
+      F('mghrbnow','المغرب الآن',5,'https://alaan.ma/?feed=rss2'),
+      G('gnmaar','أخبار Google','https://news.google.com/rss?hl=ar&gl=MA&ceid=MA:ar')
+    ]
+  },
+  local: {
+    label: '📍 محلي · الجهات', lang: 'ar', dir: 'rtl', regions: true,
+    feeds: [
+      F('tetouan44','تطوان 44',7,'https://tetouan44.com/feed'),
+      F('presstet','بريس تطوان',6,'https://presstetouan.com/feed/'),
+      F('tanja24','طنجة 24',7,'https://tanja24.com/feed/'),
+      F('tanjanews','مجلة طنجة نيوز',6,'https://tanjanews.com/feed'),
+      F('ljtanger','جريدة طنجة نيوز',6,'https://ar.lejournaldetanger.ma/?feed=rss2'),
+      F('larache','العرائش نيوز',5,'https://larachenews.com/feed'),
+      F('fes24','فاس24',7,'https://www.fes24.com/feed/'),
+      F('fesnews','فاس نيوز',6,'https://fesnews.net/feed/'),
+      F('fassetv','فاصّ',5,'https://fassetv.ma/feed'),
+      F('kech24','كِشـ24',7,'https://kech24.com/feed','https://kech24.com/?feed=rss2'),
+      F('marrakechalaan','مراكش الآن',7,'https://www.marrakechalaan.com/feed'),
+      F('almarrakchi','المراكشي',6,'https://www.almarrakchi.com/feed/'),
+      F('marrakech7','مراكش الإخبارية',6,'https://marrakech7.com/feed/'),
+      F('bayanemrk','بيان مراكش',5,'https://www.bayanemarrakech.com/feed/','https://bayanemarrakech.com/feed/'),
+      F('agadir24','أكادير24',7,'https://agadir24.info/feed'),
+      F('agadirtv','أكادير تيفي',6,'https://agadirtv.ma/feed'),
+      F('sabahagadir','صباح أكادير',6,'https://sabahagadir.ma/feed'),
+      F('hessouss','هسوس',5,'https://hessouss.com/feed'),
+      F('casaoui','كازاوي',7,'https://casaoui.ma/feed'),
+      F('albidaoui','البيضاوي',6,'https://albidaoui.ma/feed'),
+      F('alassima','العاصمة بريس',6,'https://www.alassimapress.com/feed'),
+      F('saispresse','سايس بريس',5,'https://www.saispresse.com/feed'),
+      F('eljadida55','الجديدة 55',6,'https://www.eljadida55.ma/feed/'),
+      F('eljadidanews','الجديدة نيوز',5,'https://eljadidanews.com/feed/'),
+      F('safitoday','أسفي اليوم',6,'https://www.safitoday.com/feed/'),
+      F('nadorcity','NadorCity',7,'https://www.nadorcity.com/xml/syndication.rss'),
+      F('nadorpress','ناظور بريس',6,'https://www.nadorpress.net/feed/'),
+      F('rif24','Rif24',6,'https://www.rif24.net/feed'),
+      F('rifress','ريف رس',6,'https://www.rifress.ma/feed'),
+      F('laayoune','العيون الآن',6,'https://www.laayounenow.com/feed/'),
+      F('sahara24','صحراء 24',6,'https://www.sahara24.net/feed'),
+      F('assahraoui','الصحراوي أنفو',5,'https://www.assahraoui.info/feed'),
+      F('errachidia','الرشيدية 24',5,'https://errachidia24.com/feed/'),
+      F('jihat','جهات',5,'https://jihat.ma/?feed=rss2'),
+      F('minbarj','منبر الجهات',5,'https://minbaraljihat.ma/feed')
+    ]
+  }
+};
+
+/* Villes / régions du Maroc : filtre « local » (détection par mots-clés dans le titre + résumé) */
+const REGIONS = [
+  {fr:'Casablanca',  ar:'الدار البيضاء', rx:/\b(casablanca|casa)\b/,        kw:['الدار البيضاء','كازا']},
+  {fr:'Rabat',       ar:'الرباط',        rx:/\b(rabat|sale)\b/,             kw:['الرباط','سلا']},
+  {fr:'Tanger',      ar:'طنجة',          rx:/\b(tanger|tanja)\b/,           kw:['طنجة']},
+  {fr:'Marrakech',   ar:'مراكش',         rx:/\bmarrakech\b/,                kw:['مراكش']},
+  {fr:'Fès',         ar:'فاس',           rx:/\bfes\b/,                      kw:['فاس']},
+  {fr:'Meknès',      ar:'مكناس',         rx:/\bmeknes\b/,                   kw:['مكناس']},
+  {fr:'Agadir',      ar:'أكادير',        rx:/\bagadir\b/,                   kw:['اكادير']},
+  {fr:'Oujda',       ar:'وجدة',          rx:/\boujda\b/,                    kw:['وجدة']},
+  {fr:'Tétouan',     ar:'تطوان',         rx:/\btetouan\b/,                  kw:['تطوان']},
+  {fr:'Kénitra',     ar:'القنيطرة',      rx:/\bkenitra\b/,                  kw:['القنيطرة']},
+  {fr:'Al Hoceïma',  ar:'الحسيمة',       rx:/\b(al hoceima|hoceima)\b/,     kw:['الحسيمة']},
+  {fr:'Nador',       ar:'الناظور',       rx:/\bnador\b/,                    kw:['الناظور']},
+  {fr:'Béni Mellal', ar:'بني ملال',      rx:/\bbeni mellal\b/,              kw:['بني ملال']},
+  {fr:'El Jadida',   ar:'الجديدة',       rx:/\b(el jadida|jadida)\b/,       kw:['الجديدة']},
+  {fr:'Safi',        ar:'آسفي',          rx:/\bsafi\b/,                     kw:['اسفي']},
+  {fr:'Essaouira',   ar:'الصويرة',       rx:/\bessaouira\b/,                kw:['الصويرة']},
+  {fr:'Laâyoune',    ar:'العيون',        rx:/\blaayoune\b/,                 kw:['العيون']},
+  {fr:'Dakhla',      ar:'الداخلة',       rx:/\bdakhla\b/,                   kw:['الداخلة']}
+];
+
+
+
+const T = {
+  fr: {search:'Rechercher dans les actualités…', live:'Dernières minutes', top:'À la une', allReg:'📍 Toutes les régions', tick:'À L’INSTANT',
+       src:n=>n+' sources', fresh:'NOUVEAU', upd:'Mis à jour à', topics:'sujets', load:'Chargement', more:'Voir plus d’actualités',
+       empty:'Aucune actualité ne correspond.', fail:'Impossible de joindre les sources (connexion ?). Réessayez avec ↻.',
+       now:'à l’instant', min:m=>'il y a '+m+' min', h:h=>'il y a '+h+' h', d:d=>'il y a '+d+' j', loc:'fr-FR'},
+  ar: {search:'ابحث في الأخبار…', live:'آخر الأخبار', top:'الأهم', allReg:'📍 كل المدن', tick:'الآن',
+       src:n=>n+' مصادر', fresh:'جديد', upd:'آخر تحديث', topics:'خبر', load:'جارٍ التحميل', more:'عرض المزيد من الأخبار',
+       empty:'لا توجد أخبار مطابقة.', fail:'تعذر الوصول إلى المصادر (الاتصال؟). أعد المحاولة بزر ↻.',
+       now:'الآن', min:m=>'منذ '+m+' د', h:h=>'منذ '+h+' س', d:d=>'منذ '+d+' يوم', loc:'ar-MA-u-nu-latn'}
+};
+
+/* Mettre ici l'adresse de votre Worker (ex: 'https://actus.monnom.workers.dev') : lecture fiable et rapide des flux. Laisser vide = proxys publics. */
+const MY_PROXY = 'https://weathered-truth-c5a4.bouebid2.workers.dev';
+const PROXIES = [
+  ...(MY_PROXY ? [{id:'my', mk:u => MY_PROXY.replace(/\/+$/, '') + '/?url=' + encodeURIComponent(u)}] : []),
+  {id:'cp', mk:u => 'https://corsproxy.io/?url=' + encodeURIComponent(u)},
+  {id:'ao', mk:u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)},
+  {id:'ct', mk:u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)}
+];
+const pScore = {my:-99, cp:0, ao:0, ct:0};              /* le proxy le plus fiable passe en premier */
+const proxyOrder = () => [...PROXIES].sort((a, b) => pScore[a.id] - pScore[b.id]);
+
+/* ===================== OUTILS ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip = h => { try { return (new DOMParser().parseFromString(h || '', 'text/html').body.textContent || '').replace(/\s+/g, ' ').trim(); } catch(e){ return ''; } };
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const norm = s => String(s || '').toLowerCase().normalize('NFD')
+  .replace(/[̀-ًͯ-ٰٟـ]/g, '')
+  .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+const words = s => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const timeout = ms => { const ac = new AbortController(); setTimeout(() => ac.abort(), ms); return ac.signal; };
+function ago(ms, L){
+  const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
+  if (m < 2) return L.now;
+  if (m < 60) return L.min(m);
+  const h = Math.round(m / 60);
+  return h < 24 ? L.h(h) : L.d(Math.round(h / 24));
+}
+const hhmm = (ms, L) => new Date(ms).toLocaleTimeString(L.loc, {hour:'2-digit', minute:'2-digit'});
+
+/* mémoire des premières apparitions (pour les flux sans date) */
+let SEEN = {};
+try { SEEN = JSON.parse(localStorage.getItem('actus4_seen') || '{}'); } catch(e){}
+
+/* ===================== LECTURE DES FLUX ===================== */
+const BADIMG = /pixel|spacer|blank|1x1|feedburner|doubleclick|emoji|gravatar|avatar|logo|sprite|\.gif(\?|$)|data:image/i;
+function fixImg(u, base){
+  u = String(u || '').trim(); if (!u) return '';
+  try { u = new URL(u, base || location.href).href; } catch(e){ return ''; }
+  u = u.replace(/^http:\/\//i, 'https://');
+  return /^https:\/\//i.test(u) ? u : '';
+}
+function pickImg(html, base){
+  if (!html) return '';
+  const re = /<img\b[^>]*>/gi; let m;
+  while ((m = re.exec(html))){
+    const tag = m[0];
+    let src = (/data-(?:lazy-)?(?:src|original)=["']([^"']+)/i.exec(tag) || [])[1]
+           || (/\bsrcset=["']\s*([^\s"',]+)/i.exec(tag) || [])[1]
+           || (/\bsrc=["']([^"']+)/i.exec(tag) || [])[1];
+    if (!src || BADIMG.test(src)) continue;
+    const w = +(/\bwidth=["']?(\d+)/i.exec(tag) || [])[1];
+    if (w && w < 80) continue;
+    const u = fixImg(src, base); if (u) return u;
+  }
+  return '';
+}
+const kid = (n, name) => [...n.children].find(c => c.localName === name);
+const kids = (n, name) => [...n.children].filter(c => c.localName === name);
+function parseXml(txt){
+  txt = String(txt).replace(/^[\s﻿]+/, '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+        .replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/gi, '&amp;');
+  const doc = new DOMParser().parseFromString(txt, 'text/xml');
+  if (doc.querySelector('parsererror')) throw new Error('XML invalide');
+  const nodes = [...doc.querySelectorAll('item, entry')];
+  if (!nodes.length) throw new Error('flux vide');
+  return nodes.map(n => {
+    const tx = name => { const e = kid(n, name); return e ? (e.textContent || '').trim() : ''; };
+    let link = tx('link');
+    if (!link){ const a = kids(n, 'link').find(l => !l.getAttribute('rel') || l.getAttribute('rel') === 'alternate') || kid(n, 'link'); link = a ? a.getAttribute('href') || '' : ''; }
+    if (!link) link = tx('guid');
+    const dRaw = tx('pubDate') || tx('published') || tx('updated') || tx('date');
+    const descHtml = tx('description') || tx('summary') || tx('encoded') || tx('content');
+    let img = '';
+    for (const e of kids(n, 'enclosure')) if (/image/i.test(e.getAttribute('type') || '') || /\.(jpe?g|png|webp)/i.test(e.getAttribute('url') || '')) { img = e.getAttribute('url'); break; }
+    if (!img) for (const e of [...kids(n, 'content'), ...kids(n, 'thumbnail'), ...kids(n, 'group')]){
+      const c = e.localName === 'group' ? [...e.children].find(x => x.getAttribute && x.getAttribute('url')) : e;
+      if (c && c.getAttribute('url') && (!c.getAttribute('medium') || c.getAttribute('medium') === 'image') && !/video/i.test(c.getAttribute('type') || '')){ img = c.getAttribute('url'); break; }
+    }
+    if (img) img = fixImg(img, link);
+    if (!img) for (const h of [tx('encoded'), tx('content'), tx('description'), tx('summary')]){ img = pickImg(h, link); if (img) break; }
+    const t = Date.parse(dRaw);
+    return {title: strip(tx('title')), link, date: isNaN(t) ? 0 : t, desc: strip(descHtml).slice(0, 500), mt: strip(tx('encoded') || tx('content')).slice(0, 1500), img};
+  });
+}
+async function viaProxy(p, url){
+  try {
+    const r = await fetch(p.mk(url), {signal: timeout(9000)});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const items = parseXml(await r.text());
+    pScore[p.id] = Math.max(0, pScore[p.id] - 1);
+    return items;
+  } catch(e){ pScore[p.id]++; throw e; }
+}
+async function viaJson(url){
+  const r = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(url), {signal: timeout(9000)});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const j = await r.json();
+  if (!j.items || !j.items.length) throw new Error('flux vide');
+  return j.items.map(i => ({title: strip(i.title), link: i.link, date: Date.parse((i.pubDate || '').replace(' ', 'T') + 'Z') || 0, desc: strip(i.description).slice(0, 500), img: fixImg(i.thumbnail || (i.enclosure && i.enclosure.link) || '', i.link) || pickImg(i.content || i.description, i.link)}));
+}
+/* Mode extension navigateur : lecture directe des flux RSS (pas de CORS), comme Feedbro */
+const EXT = typeof chrome !== 'undefined' && !!(chrome.runtime && chrome.runtime.id);
+async function decodeBody(r){
+  const buf = await r.arrayBuffer();
+  let cs = (/charset=["']?([\w-]+)/i.exec(r.headers.get('content-type') || '') || [])[1];
+  if (!cs) cs = (/encoding=["']([\w-]+)/i.exec(new TextDecoder('latin1').decode(buf.slice(0, 300))) || [])[1];
+  try { return new TextDecoder(cs || 'utf-8').decode(buf); } catch(e){ return new TextDecoder('utf-8').decode(buf); }
+}
+async function viaDirect(url){
+  const r = await fetch(url, {signal: timeout(12000), credentials: 'omit', redirect: 'follow', cache: 'no-store', headers: {'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*;q=0.8'}});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return parseXml(await decodeBody(r));
+}
+const FEED_TTL = 300000, FAILS = {}, MEM = new Map(), WAITQ = []; let ACTIVE = 0;
+const slot = () => new Promise(r => { const go = () => { ACTIVE++; r(); }; ACTIVE < (EXT ? 40 : 20) ? go() : WAITQ.push(go); });
+const free = () => { ACTIVE--; const n = WAITQ.shift(); if (n) n(); };
+function raceProxies(url){                       /* proxys en course : le suivant démarre après 1,8 s, le premier qui répond gagne */
+  return new Promise((res, rej) => {
+    const ps = proxyOrder(); let n = 0, fin = 0, done = false;
+    const next = () => {
+      if (done || n >= ps.length) return;
+      const tm = setTimeout(next, 1800);
+      viaProxy(ps[n++], url).then(r => { if (!done){ done = true; clearTimeout(tm); res(r); } },
+        () => { fin++; clearTimeout(tm); if (done) return; if (fin >= ps.length) rej(new Error('échec')); else next(); });
+    };
+    next();
+  });
+}
+/* Snapshot : feeds.json est produit toutes les 10 min par le serveur (GitHub Actions). Un seul fichier pour tous les flux. */
+let SNAP = null, SNAPP = null, SNAPT = 0;
+const snap = () => {
+  if (!SNAPP || Date.now() - SNAPT > 120000){
+    SNAPT = Date.now();
+    SNAPP = fetch('feeds.json?' + (Date.now() / 12e4 | 0), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null).then(j => (SNAP = j && j.feeds ? j : SNAP));
+  }
+  return SNAPP;
+};
+function fetchRaw(f, light){
+  return snap().then(S => {
+    if (S) for (const u of f.urls){ const a = S.feeds[u]; if (Array.isArray(a)) return a; }
+    return fetchLive(f, light);                  /* pas de snapshot (ex. fichier local) ou flux absent : lecture directe / proxys */
+  });
+}
+function fetchLive(f, light){                      /* un flux n'est téléchargé qu'une fois, partagé entre tous les onglets */
+  const key = f.urls[0], now = Date.now(), m = MEM.get(key);
+  if (m && now - m.t < FEED_TTL) return m.p;
+  const fl = FAILS[key]; if (fl && fl.n >= 2 && now - fl.t < 600000) return Promise.reject(new Error('flux indisponible'));
+  const p = (async () => {
+    await slot();
+    try {
+      if (EXT) for (const url of f.urls){
+        try { return await viaDirect(url); } catch(e){}
+        if (/^http:/i.test(url)){ try { return await viaDirect(url.replace(/^http:/i, 'https:')); } catch(e){} }
+      }
+      for (const url of f.urls){ try { return await raceProxies(url); } catch(e){} }
+      if (light) throw new Error('échec');
+      return await viaJson(f.urls[0]);
+    } finally { free(); }
+  })();
+  MEM.set(key, {t: now, p});
+  p.then(() => { delete FAILS[key]; }, () => { MEM.delete(key); const x = FAILS[key] || (FAILS[key] = {n: 0, t: 0}); x.n++; x.t = Date.now(); });
+  return p;
+}
+async function loadFeed(f, light){
+  const raw = await fetchRaw(f, light), now = Date.now(), out = [];
+  raw.forEach((i, k) => {
+    const link = safeUrl(i.link); if (!i.title || !link) return;
+    let pn = f.name, title = i.title, desc = i.desc;
+    if (f.g){                                    /* Google Actualités : « Titre - Média » */
+      const p = title.lastIndexOf(' - ');
+      if (p > 10){ pn = title.slice(p + 3).trim() || f.name; title = title.slice(0, p).trim(); }
+      desc = '';
+    }
+    let date = i.date;
+    if (!date){ date = SEEN[link] || (SEEN[link] = now); }
+    if (date > now + 2 * 36e5) date = now;       /* date dans le futur (fuseau erroné) */
+    out.push({nd: !i.date, title, link, date, desc, mt: i.mt || '', img: fixImg(i.img, link), src: f.id, pn, rank: k});
+  });
+  return out;
+}
+
+/* ===================== REGROUPEMENT + CLASSEMENT ===================== */
+const STOP = new Set(('alors apres aussi avec avoir avant cette cela celle celui chez comme dans depuis donc elle elles entre etre fait faire leur leurs mais meme moins notre nous pour plus pourquoi quand sans sera sont sous sur tout tous toute toutes tres votre vous contre vers selon lors encore deja ainsi quel quelle quels quelles dont fin premier premiere nouveau nouvelle nouveaux direct video photos ' +
+  'في من على الي عن مع هذا هذه التي الذي بعد قبل خلال حول ضد بين كما قال قالت عبر لدي منذ حتي ايضا اكثر انه انها كان كانت يكون حيث بعض كل او ان لا ما هو هي ذلك تلك').split(' '));
+function toks(s){
+  const out = new Set();
+  for (let w of words(s)){
+    if (/[؀-ۿ]/.test(w)){ w = w.replace(/^ال/, ''); if (w.length < 3) continue; }
+    else if (w.length < 4 && !/^\d+$/.test(w)) continue;
+    if (!STOP.has(w)) out.add(w);
+  }
+  return out;
+}
+function same(a, b){                              /* même sujet ? (titres) */
+  if (a.size < 2 || b.size < 2) return false;
+  let c = 0; for (const w of a) if (b.has(w)) c++;
+  const r = c / Math.min(a.size, b.size);
+  return c >= 3 && r >= 0.6;
+}
+function build(items, feeds, maxH){
+  const W = WALL;
+  const now = Date.now(), min = now - maxH * 36e5;
+  const seen = new Set(), arr = [];
+  for (const i of items){
+    if (i.date < min) continue;
+    const k2 = i.pn + '|' + norm(i.title).replace(/[^\p{L}\p{N}]+/gu, '');
+    if (seen.has(i.link) || seen.has(k2)) continue;
+    seen.add(i.link); seen.add(k2); arr.push(i);
+  }
+  arr.sort((a, b) => b.date - a.date);
+  arr.forEach(i => i.tt = toks(i.title));
+  const cls = [], idx = new Map();
+  for (const it of arr){
+    const cand = new Set(); let hit = null;
+    for (const w of it.tt){ const l = idx.get(w); if (l) l.forEach(c => cand.add(c)); }
+    for (const c of cand) if (!c.pubs.has(it.pn) && Math.abs(c.items[0].date - it.date) < 12 * 36e5 && same(it.tt, c.items[0].tt) && (!hit || c.id < hit.id)) hit = c;
+    if (hit){ hit.items.push(it); hit.pubs.add(it.pn); }
+    else { const c = {id: cls.length, items: [it], pubs: new Set([it.pn])}; cls.push(c); for (const w of it.tt){ if (!idx.has(w)) idx.set(w, []); idx.get(w).push(c); } }
+  }
+  return cls.map(c => {
+    const its = c.items;
+    const lead = [...its].sort((a, b) => ((W[b.src] || 0) + (b.img ? 3 : 0)) - ((W[a.src] || 0) + (a.img ? 3 : 0)))[0];
+    const date = Math.max(...its.map(i => i.date));
+    const h = (now - date) / 36e5;
+    const score = c.pubs.size * 14 + Math.max(...its.map(i => W[i.src] || 5)) + 30 * Math.exp(-h / 5) + its.reduce((a, i) => a + Math.max(0, 8 - i.rank) * 0.6, 0);
+    return {lead, img: (its.find(i => i.img) || {}).img || '', items: its, n: c.pubs.size, date, score};
+  });
+}
+
+/* ===================== FILTRE LOCAL (VILLES) ===================== */
+const kwRx = kw => { const base = norm(kw).replace(/^ال/, ''); return new RegExp('(?:^|\\s)[وبلكف]{0,2}(?:ال)?' + base + '(?=$|\\s)'); };
+REGIONS.forEach(r => r.arRx = r.kw.map(kwRx));
+const itemText = i => i._nt || (i._nt = ' ' + norm(i.title + ' ' + i.desc + ' ' + (i.mt || '')).replace(/[^\p{L}\p{N}]+/gu, ' ') + ' ');
+const inRegion = (st, r, lang) => st.items.some(i => { const t = itemText(i); return lang === 'ar' ? r.arRx.some(x => x.test(t)) : r.rx.test(t); });
+
+
+/* ===================== VEILLE : thèmes à mots-clés (règles Feedbro) ===================== */
+const GNQ = (q, hl, gl) => 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:1d') + '&hl=' + hl + '&gl=' + gl + '&ceid=' + gl + ':' + hl;
+const P = (id, name, w, ...urls) => ({id, name, w, urls, p: true});       /* flux déjà ciblé (ex. rubrique « Marruecos ») : pas de filtre par mots-clés */
+const hs = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
+function kwMatcher(kws){
+  const clean = s => norm(s).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const rx = [], sub = [];
+  for (const k0 of kws){
+    const k = clean(k0); if (!k) continue;
+    if (/^[a-z0-9 ]+$/.test(k) && k.length <= 6) rx.push(new RegExp('\\b' + k + '\\b')); else sub.push(k);
+  }
+  return i => { const t = itemText(i); return sub.some(k => t.includes(k)) || rx.some(r => r.test(t)); };
+}
+
+/* Catalogue = tous les flux du fichier OPML Feedbro, rangés par dossier */
+const OPML = [{"g":"National FR","f":[["Mdmtv مغاربة العالم","https://mdmtv.ma/feed/"],["Lebrief","https://www.lebrief.ma/feed/"],["Institut Géopolitique Horizons IGH","https://horizons.ma/feed/"],["Media7","https://fr.media7.ma/feed/"],["Bladi.net : Les Marocains du monde","http://www.bladi.net/site.php?page=backend"],["Maroc Diplomatique","https://maroc-diplomatique.net/feed/"],["L'Opinion Maroc - Actualité et Infos au Maroc et dans le monde.","https://www.lopinion.ma/xml/syndication.rss"],["Le collimateur","https://lecollimateur.ma/feed"],["MAP Express","https://www.mapexpress.ma/feed/"],["Le Desk - Feed","https://ledesk.ma/feed"],["LeSiteinfo.com","https://www.lesiteinfo.com/feed/"],["HIBAPRESS","https://fr.hibapress.com/feed"],["Yabiladi","http://www.yabiladi.com/rss/?url=rubrik"],["TELQUEL News","https://telquel.ma/feed"],["Article19.ma","http://article19.ma/accueil/feed"],["Lnt.ma","https://lnt.ma/feed/"],["La releve","https://lareleve.ma/feed/"],["aujoudhui : Faits-Divers","http://aujourdhui.ma/category/faits-divers/feed"],["Yabiladi","http://www.yabiladi.com/rss/"],["Maghreb Intelligence","http://www.maghreb-intelligence.com/feed/"],["Hespress Français | Quand l'actualité vient à vous","https://fr.hespress.com//feed"],["Article19.ma","http://feeds.feedburner.com/article19/feed"],["BAZZ – La Nouvelle Tribune","https://lnt.ma/author/buzz-du-jour-buzzman/feed/"],["RSS Yabiladi.com","http://feedmix.novaclic.com/atom2rss.php?source=https%3A%2F%2Fwww.yabiladi.com%2Frss%2F"],["Le Desk - Feed","https://ledesk.ma//feed"],["Libération","https://www.libe.ma/xml/syndication.rss"],["Médias24 numéro un de l'information économique marocaine","http://medias24.com/feed/"],["Barlamane","http://www.barlamane.com/fr/feed/"],["Actu-Maroc : Actualités, informations et news au Maroc","https://actu-maroc.com//feed"],["Atlasinfo","https://atlasinfo.fr/feed"],["MAP Express","http://www.mapexpress.ma/feed/"],["Le Reporter.ma","https://www.lereporter.ma/feed/"],["Labass.net","https://labass.net/feed"],["ALBAYANE","http://albayane.press.ma/feed"],["Flux RSS | MAP","http://www.mapnews.ma/fr/actualites/general/rss"],["Telquel","http://feedmix.novaclic.com/atom2rss.php?source=http%3A%2F%2Far.telquel.ma%2Ffeed%2F"]]},{"g":"National AR","f":[["تطوان 44 Tetouan","https://tetouan44.com/feed"],["الجمعوية tv","https://aljamaaouia.ma/feed/"],["i3lam tv – إعلام تيفي","https://i3lamtv.com/feed"],["Sin Press – سين بريس","https://www.sinpress.ma/feed/"],["Casaoui | كازاوي","https://casaoui.ma/feed"],["المغرب ميديا – آخر أخبار المغرب العاجلة والموثوقة 24/7","https://www.marocmedias.com/feed/"],["جريدة المساء","https://almassae.com/?feed=rss2"],["مراكش الان | marrakech press | marrakech news","https://www.marrakechalaan.com//feed"],["Nichan.ma .. نــيـشـــان","https://nichan.ma/feed/"],["صوت المغرب","https://thevoice.ma//feed"],["El Jadida 55","https://www.eljadida55.ma/feed/"],["هوامش","https://hawamich.info//feed"],["Rif24.Net","https://www.rif24.net/feed"],["دايلي24","https://daily24.ma/feed"],["Enass","https://enass.ma/feed/"],["MCG24 | موقع إلكتروني مغربي شامل متجدد على مدار الساعة","https://www.mcg24.com/feed"],["الحدث 24","https://www.elhadat24.com/feed/"],["تطوان 44","https://tetouan44.com/feed/"],["Le0.ma","https://le0.ma/feed"],["المغرب 360 – Almaghreb 360","https://almaghreb360.com/feed"],["جريدة الكترونية شاملة صادرة من الناظور / المغرب","https://alakhbar55.ma//feed"],["dispresstv – ديسبريس tv  جريدة إلكترونية مغربية","https://www.dispresstv.ma/feed"],["الصحافة","https://assahafa.com/feed/"],["أول جريدة إلكترونية مغربية تتجدد على مدار الساعة","https://alqadiapresse.com/?feed=rss2"],["Le61.ma","https://le61.ma/feed/"],["جريدة أصوات","https://journalaswat.com/feed/"],["أنباء إكسبريس","https://anbaaexpress.ma/feed/"],["بالواضح جريدة إلكترونية مغربية","https://www.bilwadeh.com/feed/"],["القناة","https://www.al9anat.com/feed/"],["Al Moujtamaa – المجتمع جريدة إلكترونية مغربية","https://almoujtamaa.ma/feed/"],["البيضاوي","https://albidaoui.ma/feed"],["Newsplus – نيوز بلوس","https://newsplus.ma/feed/"],["الشارع نيوز","https://chariaenews.ma/?feed=rss2"],["Rif24.ma","https://rif24.ma/feed"],["هسوس","https://hessouss.com/feed"],["مغرب تايمز","https://maghrebtimes.ma//feed"],["ihata – إحاطة","https://ihata.ma/feed/"],["9 أبريل","https://www.9avril.ma/?feed=rss2"],["اكسبريس TV","https://www.expresstv.ma/feed/"],["جريدة النهار المغربية – Alnahar","https://www.alnahar.ma/feed"],["شمالي chamaly.ma","https://chamaly.ma/feed/"],["العربية.ما alaarabiya.ma","https://alaarabiya.ma/feed/"],["المحرر","https://almoharir.com/feed"],["البحر نيوز – Albahr News","https://albahrnews.com/feed/"],["ATLAS MEDIA","https://atlassmedia.com/?feed=rss2"],["فاس نيوز – موقع الجهة الاخباري  24 ساعة","https://fesnews.net/feed/"],["المساء 24","https://elmassae24.ma/feed/"],["RifRess ريف رس – rifress.ma","https://www.rifress.ma/feed"],["Cawalisse | كواليس اليوم","https://www.cawalisse.com/feed/"],["بلاد بريس: جريدة الكترونية مغربية مستقلة","https://www.bladpress.com/feed"],["حرية بريس  | Horiapress   أخبار المغرب","https://www.horiapress.com//feed"],["Untitled feed","https://eljadidatoday.com/?feed=rss2"],["ناظوربريس  NADORPRESS","https://www.nadorpress.net/feed/"],["الصحراوي أنفو","https://www.assahraoui.info/feed"],["جريدة صحراء 24 جريدة إلكترونية شاملة","https://www.sahara24.net//feed"],["معاريف بريس  جريدة إلكترونية مغربية متجددة","https://www.maarifpress.com//feed"],["أسفي اليوم","https://www.safitoday.com/feed/"],["جريدة طنجة نيوز","https://ar.lejournaldetanger.ma/?feed=rss2"],["محمدية بريس أول صحيفة إلكترونية مغربية مستقلة شاملة ومتجددة بالمحمدية","https://www.mohammediapress.com//feed"],["Banassa","https://banassa.info/feed/"],["مجلة طنجة نيوز","https://tanjanews.com/feed"],["Le12.ma","https://le12.ma/feed/"],["الصحيفة","https://www.assahifa.com/feed/"],["فليكسبريس","https://fluxpress.net/feed/"],["مغرب تايمز","https://maghrebtimes.ma/feed"],["نبأ 24","https://nabae24.com/?feed=rss2"],["المغرب الآن","https://alaan.ma/?feed=rss2"],["المراكشية ..أول إخبارية في المغرب","https://www.almarrakchia.net/feed/"],["المغرب نيوز","https://maghrebnews.ma/?feed=rss2"],["جورنال 24","https://journal24.ma/feed/"],["مدار21","https://madar21.com//feed"],["\"زون24\" جريدة إلكترونية مغربية شاملة، تتجدد على مدار الساعة، تنقل آخر الأخبار والمستجدات الوطنية والدولية","https://zone24.ma//feed"],["Aabbir","https://aabbir.com//feed"],["النهار نيوز","https://anaharnews.com/?feed=rss2"],["Cap24 – كاب 24","https://cap24.ma/?feed=rss2"],["RifDia.Com","https://rifdia.com/feed/"],["أكادير24 | Agadir24","https://agadir24.info/feed"],["Almarrakchi","https://www.almarrakchi.com/feed/"],["Tahadi – تحدي","https://tahadi.info/feed/"],["أكادير تيفي","https://agadirtv.ma//feed"],["شتــوكة تــيفي","https://chtoukatv.com/feed/"],["صدى الحوز","https://sadahawz.blogspot.com/feeds/posts/default?alt=rss"],["الحدث بريس","https://alhadathpress.com/feed/"],["هنا الخبر","https://honalkhabar.com/?feed=rss2"],["نيشان تيفي  |  نيشان الآن |  Nichanetv  |  Nichane","https://www.nichanealane.ma/feed"],["أصوات الدريوش","https://www.aswatdriouch.com/feed/"],["bayane marrakech","https://www.bayanemarrakech.com/feed/"],["milafattadla24 |  جريدة ملفات تادلة 24","http://milafattadla24.com/feed"],["Aabbir","https://aabbir.com/feed"],["صباح أكادير","https://sabahagadir.ma//feed"],["هنا24","https://hona24.net/feed/"],["ATLAS 24 اطلس 24 موقع اخباري مغربي ،يصدر من جهة بني ملال خنيفرة","https://www.atlas24.ma/feeds/posts/default"],["Alyaoum7 | اليوم السابع","https://www.alyaoum7.ma/feed"],["الجديدة نيوز","https://eljadidanews.com/feed/"],["موقع الجالية 24 تيفي – Aljaliya24.TV","https://aljaliya24.tv/feed/"],["جريدة الانتفاضة","https://al-intifada.com/feed/"],["أسفي كود | safigoud.com","https://www.safigoud.com/?feed=rss2"],["جريدة أمنوس مغربية شاملة صادرة من الناظور","https://amnous.net/?feed=rss2"],["فايس بريس","https://facepress.ma/feed/"],["أطلس سكوب  |  Atlasscoop","https://www.atlasscoop.com//feed"],["Le journal de Tanger","https://www.lejournaldetanger.com/feed/"],["Casett.ma","https://casett.ma/?feed=rss2"],["العيون الآن","https://www.laayounenow.com/feed/"],["فاس24","https://www.fes24.com/feed/"],["مدونة : نشرة المحرر – Nachrat Almouharir","https://www.nachrat.com/?feed=rss2"],["رسبريس – Respress","https://respress.ma/feed/"],["جريدة اشتوكة بريس","https://www.chtoukapress.com//feed"],["مجلة الناظور | Nador Magazine","https://www.nadormagazine.com/feeds/posts/default?alt=rss"],["المناضلة","http://www.almounadila.info/feed"],["Le journal 24","https://lejournal24.com//feed"],["جهات  jihat.ma","https://jihat.ma/?feed=rss2"],["magharebnews","https://magharebnews.net/?feed=rss2"],["Sais Presse  |  سايس بريس","https://www.saispresse.com/feed"],["مراكش الاخبارية","https://marrakech7.com/feed/"],["منبر الجهات","https://minbaraljihat.ma/feed"],["هبة زووم  | Hibazoom","https://www.hibazoom.com//feed"],["شطاري نيوز","https://chtarinews.com/feed/"],["الجهة 8 | جريدة إلكترونية جهوية مُستقلة","https://aljiha8.com/feed"],["العرائش نيوز – Larachenews","https://larachenews.com//feed"],["جريدة صفروبريس","https://sefroupress.com/feed/"],["الحواربريس","https://elhiwarpress.com/feed/"],["أرشيف تبركيك - كود: جريدة إلكترونية مغربية شاملة.","http://www.goud.ma/topics/%D8%AA%D8%A8%D8%B1%D9%83%D9%8A%D9%83/feed/"],["أرشيف آش واقع - كود: جريدة إلكترونية مغربية شاملة.","http://www.goud.ma/topics/%D8%A2%D8%B4-%D9%88%D8%A7%D9%82%D8%B9/feed/"],["التلفزة الإلكترونية بلازواقTV","https://www.tizpress.com/feed/"],["Bladna24","https://bladna24.ma//feed"],["Alassimapress | العاصمة بريس |  Alassima Press","https://www.alassimapress.com//feed"],["Alhadet – مع الحدث","https://elhadat24.com/feed"],["جريدة أرض بلادي","https://ardbladi.com/feed/"],["Akherkhabar.ma | جريدة آخر خبر","https://akherkhabar.ma//feed"],["جديد 24","https://jadid24.com/feed/"],["تنغير أنفو :: الخبر اليقين بين يديك","https://tinghir.info/?feed=rss2"],["كيفاش","https://kifache.com/feed"],["برلمان.كوم","https://www.barlamane.com/feed/"],["زنقة 20","https://rue20.com/feed"],["Untitled feed","https://afriquiaplus.ma/?feed=rss2"],["ميديا لايف \" محمدية لايف \" جريدة إلكترونية شاملة بالمحمدية | Media Live","https://medialive.ma/feed/"],["لوسيت أنفو بالعربية","https://ar.lesiteinfo.com/feed"],["الحدث الإفريقي","https://www.alhadathlifriqui.com/الرئيسية/?feed=rss2"],["Ecopress.ma","https://ecopress.ma/feed/"],["alalam","https://www.alalam.ma/xml/syndication.rss"],["اخبار الشعب","https://akhbarchaab.ma/feed/"],["بريس تطوان – أخبار تطوان","https://presstetouan.com/feed/"],["9TV","https://9tv.ma/?feed=rss2"],["دو ورد بريس","https://theworldpress.ma/?feed=rss2"],["جريدة السفير 24 Assafir","https://bilakoyoud.com/feed/"],["أشتوكة 24","https://chtouka24.com/feed"],["Kech24: Morocco News – كِشـ24 : جريدة إلكترونية مغربية","https://kech24.com/feed"],["المغربية المستقلة","https://almostakilla.ma/feed"],["الفضيحة","https://alfadeha.com/feed"],["Alyaoum7 | اليوم السابع","https://www.alyaoum7.ma//feed"],["الجسور","https://www.aljassour.com/?feed=rss2"],["مغربية بريس","https://maghribiapress.com/feed/"],["Hespress – هسبريس جريدة إلكترونية مغربية","https://www.hespress.com/feed"],["Fasse  | Fasse.ma |  جريدة فاص","https://fassetv.ma/feed"],["Anbaetv","https://anbaetv.ma/feed"],["جريدة أحداث نيوز | AHDATNEWS","https://ahdatnews.com/?feed=rss2"],["مغرب انتليجنس","https://www.maghreb-intelligence.com/ar/feed/"],["زنقة 20","http://feedmix.novaclic.com/atom2rss.php?source=https%3A%2F%2Fwww.rue20.com%2Ffeed%2F"],["هبة بريس","http://feedmix.novaclic.com/atom2rss.php?source=https%3A%2F%2Far.hibapress.com%2Ffeed"],["Le Site Info Arabe","http://feeds.feedburner.com/LeSiteInfoArabe"],["العمق المغربي","https://al3omk.com/feed"],["تليكسبريس","http://www.telexpresse.com/feed"],["الأسبوع الصحفي","https://www.alousboue.ma/feed/"],["الأول","http://alaoual.com/feed"],["شمال بوست","https://chamalpost.net/feed/"],["AchPress - آش بريس","http://www.achpress.com/?feed=rss2"],["Maarifpress","http://www.maarifpress.com/xmlfile/news.xml"],["24 ساعة | الحقيقة… اولا و اخيرا","https://www.24saa.ma/feed"],["أخبار الفجر المغربية","https://www.akhbaralfajr.ma/feed/"],["Akherkhabar.ma | جريدة آخر خبر","https://akherkhabar.ma/feed/"],["الرأي 24","https://array24.com/feed"],["Almarrakchi","https://www.almarrakchi.com//feed"],["أكادير24 | Agadir24","https://agadir24.info/feed/"],["العالم 24","https://alalam24.press.ma/feed/"],["Alhadet – مع الحدث","https://alhadet.com/feed"],["التلفزة الإلكترونية بلازواقTV","https://www.blazwaktv.com/feed/"],["kawalisrif.com","https://kawalisserif.com/feed/"],["الأخبار جريدة إلكترونية مغربية مستقلة","https://www.alakhbar.press.ma/feed"],["وكالة الأنباء المغربية","https://wakalatalanbae.ma/feed/"],["klamkom","https://klamkom.com/feed/"],["طنجة 24","https://tanja24.com/feed/"],["لوديجي بالعربية : بلاطفورم الشباب","https://www.lodj.info/xml/syndication.rss"],["Echo24","https://echo24.ma/feed/"],["أكادير تيفي","https://agadirtv.ma/feed"],["تيفلت بريس","https://www.tifeltpress.com/feed"],["جريدة اشتوكة بريس","https://www.chtoukapress.com/feed/"],["Bladna24","https://bladna24.ma/feed"],["www.sabahachark.com","https://www.sabahachark.com/feed/"],["الرشيدية 24","https://errachidia24.com/feed/"],["bayane marrakech","https://bayanemarrakech.com/feed/"],["‏كش ‏بريس – Kechpresse","https://www.kechpresse.com/feed/"],["جريدة السفير 24 Assafir","https://assafir24.ma/feed/"],["ما 5 تيفي","https://ma5tv.ma/feed/"],["bayanealyaoume","https://bayanealyaoume.press.ma/feed"],["هبة زووم  | Hibazoom","https://www.hibazoom.com/feed/"],["dispress – ديسبريس جريدة إلكترونية مغربية","https://www.dispress.ma/feed"],["آشكاين","https://www.achkayen.com/feed"],["العرائش نيوز – Larachenews","https://larachenews.com/feed"],["صوت العدالة","https://satv.ma/feed"],["جهة بريس","https://jihapress.ma/feed/"],["صباح أكادير","https://sabahagadir.ma/feed"],["جريدة الصباح","https://assabah.ma/feed"],["وطني 24 جريدة الكترونية مغربية شاملة","https://watani24.ma/feed/"],["صحيفة شيشاوة اليوم","https://chichaouaalyaoum.com/?feed=rss2"],["NEWS 24","https://news24.ma/feed"],["البحر 24","https://albahr24.ma/feed/"],["أريفينو.نت","https://www.ariffino.net/feed"],["الشروق نيوز 24","https://choroknews24.com/feed/"],["جديد الأخبار بآش واقع","https://www.achewa9e3.com/feed"],["أخبارنا : جريدة الكترونية مغربية","https://www.akhbarona.com/feed/index.rss"],["اليوم 24","http://feeds.feedburner.com/alyaoum24/hRnQ"],["Kifach","http://kifache.com/feed"],["NadorCity.Com","https://www.nadorcity.com/index.php?preaction=rss"],["lakome2 - لكم :موقع إخباري مستقل","http://feedmix.novaclic.com/atom2rss.php?source=http%3A%2F%2Fwww.lakome2.com%2Ffeed"],["كلامكم","http://klamkom.com/feed/"],["RifRess ريف رس – rifress.ma","https://rifress.ma/?feed=rss2"],["بديل","http://www.badil.info/feed/"],["حدث كم","http://hadatcom.com/feed/"],["بالواضح جريدة إلكترونية مغربية","http://www.bilwadeh.com/feed/"],["mawtininews","https://www.mawtininews.com/feed/"],["Kech24: Maroc News – كِشـ24 : جريدة إلكترونية مغربية","https://kech24.com//feed"],["Majala24","http://majala24.ma/feed/"],["زايو ستي . نت","http://zaiocity.net/feed/"],["مملكة بريس اخبار المغرب","https://www.mamlakapress.com/feed/"],["NadorCity.Com","https://www.nadorcity.com/xml/syndication.rss"],["شبكة دليل الريف - أخبار الريف على مدار الساعة","https://dalil-rif.com/feed/index.rss"],["موطني نيوز","https://mawtininews.com/feed/"]]},{"g":"Act.International","f":[["Amnesty International Belgique","https://www.amnesty.be/spip.php?page=backend"],["Ode - Célébrons le lifestyle","https://www.purepeople.com/partners/generic/news.xml"],["https://www.capital.fr : flux d'articles","https://feed.prismamediadigital.com/v1/cap/rss?limit=20"],["Ecostylia","https://www.ecostylia.com/fr/feed/"],["TRT Français - Actualités des pays francophones et du monde","https://www.trtfrancais.com/feed/rss.xml"],["شبكة التلفزيون العربي","https://www.alaraby.com//feed"],["RTBF","http://rss.rtbf.be/article/rss/highlight_rtbfinfo_info-monde.xml"],["RTBF Info - Dernière minute","http://rss.rtbf.be/article/rss/rtbfinfo_homepage.xml"],["RTL Info - Monde","http://feeds.feedburner.com/RTLInternational"],["Monde - Le Devoir","https://www.ledevoir.com/rss/section/monde.xml?id=76"],["Franceinfo- Afrique","https://www.francetvinfo.fr/monde/afrique.rss"],["Franceinfo- France","http://www.francetvinfo.fr/france.rss"],["Franceinfo- Monde","http://www.francetvinfo.fr/monde.rss"],["Franceinfo- Politique","http://www.francetvinfo.fr/politique.rss"],["DH Les Sports+ - MONDE","https://www.dhnet.be/arc/outboundfeeds/rss/section/actu/monde?outputType=xml"],["DH Les Sports+ - ACTU","https://www.dhnet.be/arc/outboundfeeds/rss/section/actu?outputType=xml"],["La Croix.com - Les derniers articles : La Croix","https://www.la-croix.com//feed"],["Jeune Afrique Feed - Contents - Jeune Afrique","http://feeds2.feedburner.com/feedsportal/ja_actu"],["Le Nouvel Obs","http://tempsreel.nouvelobs.com/rss.xml"],["Sud Ouest : actualités du jour et info locale en continu","https://www.sudouest.fr/rss.xml"],["L'actualité","https://lactualite.com/feed/"],["Les Jours","https://lesjours.fr/rss.xml"],["CNEWS","https://www.cnews.fr/rss.xml"],["AFP","https://www.afp.com/fr/actus/afp_actualite/792,31,9,7,33/feed"],["lesechos","https://services.lesechos.fr/rss/les-echos-monde.xml"],["Mediapart","http://www.mediapart.fr/articles/feed"],["La revue de presse internationale - Les correspondants d'Europe 1","http://www.europe1.fr/podcasts/revue-de-presse.xml"],["Euronews","http://feeds.feedburner.com/euronews/fr/home/"],["LaPresse.ca - Manchettes","http://www.lapresse.ca/manchettes/rss"],["L'Humanité","https://www.humanite.fr//feed"],["La Dépêche du Midi : actualités et info en direct de la région Occitanie et des environs - ladepeche.fr","https://www.ladepeche.fr/rss.xml"],["Le Parisien - undefined","https://feeds.leparisien.fr/leparisien/rss"],["Le Point - Toute l'info en continu","https://www.lepoint.fr/24h-infos/rss.xml"],["Le Point - Toute l'info en continu","http://lepoint.fr/24h-infos/rss.xml"],["La Nouvelle République","https://www.lanouvellerepublique.fr/api/v1/rss/592bf255489a4555008b4568"],["Le Nouvel Obs","https://www.nouvelobs.com/depeche/rss.xml"],["Infos en continu Bretagne","https://www.letelegramme.fr/fil-info/bretagne/rss.xml"],["Actualités et infos de Montpellier et sa région - À la une","https://www.midilibre.fr/rss.xml"],["TV5MONDE Informations","https://information.tv5monde.com/rsstaxo/all"],["Valeurs actuelles","https://www.valeursactuelles.com/feed"],["RSS Lyon Mag","https://www.lyonmag.com/rss"],["Public Sénat","https://www.publicsenat.fr/feed"],["Survie","https://survie.org/spip.php?page=backend"],["MONUSCO - Mission de l’Organisation des Nations Unies pour la stabilisation en RD Congo","https://monusco.unmissions.org/rss.xml"],["Mediapart","http://mediapart.fr/articles/feed"],["ritimo","https://ritimo.org/spip.php?page=backend"],["Lalibre.be - Les derniers articles","https://www.lalibre.be/rss/index.xml"],["Revue Politique et Parlementaire","https://www.revuepolitique.fr/feed/"],["Religión Digital - Home","https://www.religiondigital.org/rss/"],["L’Anticapitaliste","https://lanticapitaliste.org/rss.xml"],["Georgetown Journal of International Affairs","https://gjia.georgetown.edu/feed/"],["Afrik","https://www.afrik.com/feed"],["Lalibre.be","https://www.lalibre.be/arc/outboundfeeds/rss/section/international/?outputType=xml"],["Le Point - International","https://www.lepoint.fr/monde/rss.xml"],["Courrier international - Actualités France et Monde, vidéos, infographies","https://www.courrierinternational.com/feed/all/rss.xml"],["Actualité : Derniers contenus","https://www.linternaute.com/actualite/rss/"],["Fil de presse - Le Devoir","http://feeds2.feedburner.com/fluxdudevoir"],["TF1 INFO - L'info pour tous et pour chacun","https://www.tf1info.fr/feeds/rss-une.xml"],["Les 50 derniers articles du journal La Croix","https://www.la-croix.com/RSS/UNIVERS_ALL"],["LEXPRESS.fr - Toute l'actualité","https://www.lexpress.fr/rss/acturss.xml"],["Herrera en COPE","http://www.cope.es/api/es/programas/herrera-en-cope/audios/rss.xml"],["20Minutes","https://www.20minutes.fr/feeds/rss-une.xml"],["CAT","http://www.cat-int.org/index.php/feed/"],["France","http://www.diplomatie.gouv.fr/fr/spip.php?page=backend_fcv"],["Le Monde.fr","https://www.lemonde.fr/rss/une.xml"],["RT en français","https://francais.rt.com/rss"],["Dernières Infos - L'Orient-Le Jour","https://morss.it/:proxy:order=last:items=||*[class=content]||div|h2/https://www.lorientlejour.com/dernieres-infos"],["Al Huffington Post","https://www.huffingtonpost.fr/rss/all_headline.xml"],["Ouest-France - Actualité","https://www.ouest-france.fr/rss-en-continu.xml"],["L'Obs en temps réel : Monde","http://www.nouvelobs.com/monde/rss.xml"],["http://www.rfi.fr/afrique/rss/","https://www.rfi.fr/fr/afrique/rss"],["France 24 - L'info en continu","https://www.france24.com/fr/rss"],["Elaph | politics","http://feeds.feedburner.com/Elaph/News"],["Hollande","https://feeds.nederlandwereldwijd.nl/reizen/reisadviezen/marokko.rss"],["Liberation - A la une sur Libération","http://rss.liberation.fr/rss/latest/"],["20Minutes - Une","https://www.20minutes.fr/rss/une.xml"],["Le Point - Actualité","https://www.lepoint.fr/rss.xml"]]},{"g":"International Arabe","f":[["أنباء إنفو","https://anbaa.info/?feed=rss2"],["RT Arabic","https://arabic.rt.com//feed"],["العربي الأصيل","https://www.alarabyalasil.com/feed/"],["rss-حوادث","https://www.youm7.com/rss/SectionRss?SectionID=203"],["News – أخبار الآن","https://www.akhbaralaan.net/news/world/feed"],["سبوتنيك عربي – أخبار الدول العربية والعالم | آخر الأخبار","https://sputnikarabic.ae/export/rss2/archive/index.xml"],["القدس العربي","https://www.alquds.co.uk//feed"],["بوابة الهدف الإخبارية - الصفحة الرئيسية","https://hadfnews.ps/rss/category/all"],["ساسة بوست","https://www.sasapost.com//feed"],["البوابة - أهم عناوين الأخبار من الشرق الأوسط والوطن العربي","https://www.albawaba.com/rss/ar-all"],["قناة العالم الاخبارية","https://www.alalam.ir/rss/latest"],["حرية برس Horrya press","https://horrya.net/feed"],["أخبار العالم | سكاي نيوز عربية","https://www.skynewsarabia.com/rss/world.xml"],["News | يورونيوز RSS","https://arabic.euronews.com/rss?level=vertical&name=news"],["الرئيسية","https://www.alarabiya.net/feed/rss2/ar.xml"],["الجزيرة نت","https://www.aljazeera.net//feed"],["عربي21","https://arabi21.com//feed"]]},{"g":"Algérie","f":[["DZ54","https://www.cdn.dz54.dz/feed/"],["La Nouvelle République Algérie","https://www.lnr-dz.com/feed/"],["الشعب أونلاين","https://www.echaab.dz/feed/"],["Radio Algérienne","http://www.radioalgerie.dz/news/fr/rss.xml"],["Horizons","https://www.horizons.dz/?feed=rss2"],["DIA","https://dia-algerie.com/feed/"],["Elkhabar","http://www.elkhabar.com/feeds/"],["APS","http://www.aps.dz/algerie?format=feed"],["\"algerie\" - Google Actualités","https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR%3Afr&oc=11&q=algerie"],["Algérie Presse Service","https://www.aps.dz/?format=feed&type=rss"],["Maghreb Online","https://moroccomail.fr/feed/"],["Marocleaks","https://maroc-leaks.com/feed/"],["الشروق أونلاين","https://www.echoroukonline.com//feed"],["النهار أونلاين","https://www.ennaharonline.com//feed"],["Algérie Focus","https://www.algerie-focus.com/feed/"],["Actualité A la une sur l'Algérie - Algerie360","https://www.algerie360.com/tag/a-la-une/feed/"],["Politique – TSA","https://www.tsa-algerie.com/politique/feed/"],["International – TSA","https://www.tsa-algerie.com/international/feed/"],["Algérie Patriotique","https://www.algeriepatriotique.com/feed/"],["Le Matin d'Algérie","https://www.lematindz.net/feed/index.rss"],["L'Expression:  RSS","https://www.lexpressiondz.com/feeds/index.rssi"],["Dknews-dz","http://www.dknews-dz.com/feed/article.html"],["الجزائرية للأخبار","https://dzayerinfo.com/feed/"],["Algérie Part","https://www.algeriepart.com/feed/"],["Maghreb Emergent","https://maghrebemergent.net/feed/"],["You searched for الجزائر | القدس العربي","https://www.alquds.co.uk/search/%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A6%D8%B1/feed/rss2/"],["L'Algérie Aujourd'hui","https://lalgerieaujourdhui.dz/feed/"],["Times Algérie","http://www.timesalgerie.com//feed"],["L'Express Algérie","https://www.lexpressquotidien.dz/feed/"],["Ouest Tribune","https://ouest-tribune.dz/feed/"],["Journal Eddiwan","https://fr.eddiwan.dz/feed/"],["Fibladi fr","https://fibladi.com/news/fr/feed/"],["أوراس","https://www.awras.com/feed/"],["الجزائر الآن","https://algeriemaintenant.dz//feed"],["دزاير توب","https://dzair-tube.dz/feed/"],["سبق برس","https://www.cdn.sabqpress.dz/feed/"],["Seven Info سافن انفو","https://www.cdn.seveninfo.dz/feed/"],["Le Jeune Indépendant","https://www.jeune-independant.net//feed"],["Algerian News Network","https://anndz.dz/fr/feed/"],["المؤسسة العمومية للتلفزيون الجزائري","https://www.entv.dz/fr/feed/"],["RSS","https://www.youtube.com/feeds/videos.xml?channel_id=UCwxPo1ejK2sKNsWeuXkyOkQ"],["RSS","https://www.youtube.com/feeds/videos.xml?channel_id=UCwKMPWZDL_-v76aSbYsNbDg"],["Maghreb Intelligence","https://www.maghreb-intelligence.com/feed/"]]},{"g":"Sahara","f":[["El Sáhara Occidental","https://www.elsaharaoccidental.com/feed/"],["جريدة صحراء 24 جريدة إلكترونية شاملة","https://www.sahara24.net/feed"],["Fisahara","https://fisahara.es/feed/"],["منتدى فورساتين","https://www.forsatin.org/feed"],["CEAS-Sahara","https://ceas-sahara.es/feed"],["Voz del Sahara Occidental en Argentina","https://rasdargentina.wordpress.com/feed/"],["Contramutis","https://contramutis.wordpress.com/feed/"],["هنا الصحراء","https://hounasahara.net/feed/"],["\"polisario when:1d\" - Google News","https://news.google.com/rss/search?hl=es&gl=ES&ceid=ES%3Aes&oc=11&q=polisario%20when%3A1d"],["\"sahara occidental when:1d\" - Google News","https://news.google.com/rss/search?hl=es&gl=ES&ceid=ES%3Aes&oc=11&q=sahara%20occidental%20when%3A1d"],["Sahara Press Service","http://spsrasd.info/news/fr/rss.xml"],["الأخبار | وكالة الأنباء الصحراوية","https://politepol.com/fd/AZLcCA1QbDHA"],["الرئيسية | وكالة الأنباء الصحراوية","https://cdn.mysitemapgenerator.com/shareapi/rss/1308333023"],["شبكة ميزرات الإعلامية الإلكترونية","https://radiomaizirat.net/?feed=rss2"],["جديد الأخبار بالصحراء ويكيلكس SAHRAWIKILEAKS","http://sahrawikileaks.com/xmlfile/news.xml"],["أخبار الصحراء الغربية – الصحراوي","https://www.saharawi.net/?feed=rss2&cat=2"],["الضمير","https://www.adamir.net/?feed=rss2"],["المرصد ميديا","http://www.almarsdmedia.com/feeds/posts/default?alt=rss"],["الصحراوي","http://www.saharawi.net/?feed=rss2"],["elbayan.net","http://www.elbayan.net/new/index.php?format=feed&type=rss"],["fpjatchahid","http://fpjatchahid.org/index.php?format=feed&type=rss"],["Sahara Press Service","http://www.spsrasd.info/news/fr/rss.xml"],["Saharahoy","http://www.saharahoy.com/xmlfile/news.xml"],["Sahranews","http://sahranews.com/xmlfile/news.xml"],["ARSO","http://saharaoccidental.blogspot.com/feeds/posts/default"],["Spsrasd","http://spsrasd.info/category/*/*/feed"],["Sahara Question","https://sahara-question.com/fr/rss.xml"],["WSRW","https://www.wsrw.org/rssFR"],["tindoufwatch","https://twitrss.me/twitter_user_to_rss/?user=TindoufWatch"],["wesatimes","http://fr.wesatimes.com/feed"],["الصحراء الحرة","https://essahraelhora.info/?feed=rss2"],["\"Sahara when:1d\" - Google Actualités","https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR%3Afr&oc=11&q=Sahara%20when%3A1d"],["\"Sahara Marocaine when:1d\" - Google Actualités","https://news.google.com/rss/search?hl=fr&gl=FR&ceid=FR%3Afr&oc=11&q=Sahara%20Marocaine%20when%3A1d"],["الصحراء ويكيلكس SAHRAWIKILEAKS","https://www.sahrawikileaks.com//feed"],["Equipe Media","https://emsahara.com/?feed=rss2"],["SAHARA OCCIDENTAL - WESTERN SAHARA","http://saharaoccidental.blogspot.com/feeds/posts/default?alt=rss"],["الصحراء الغربية","http://blog-sahara.blogspot.com/feeds/posts/default?alt=rss"]]},{"g":"Chaine Youtube Inter","f":[["Alghad TV - قناة الغد","https://www.youtube.com/feeds/videos.xml?channel_id=UCH4UNKBHSNwstan99YDoCVg"],["مونت كارلو الدولية / Monte Carlo Doualiya","https://www.youtube.com/feeds/videos.xml?user=MCDoualiya"],["فرانس 24 / FRANCE 24 Arabic","https://www.youtube.com/feeds/videos.xml?user=france24arabic"],["Al Jazeera Arabic قناة الجزيرة","https://www.youtube.com/feeds/videos.xml?channel_id=UCfiwzLy-8yKzIbsmZTzxDgw"],["BBC News عربي","https://www.youtube.com/feeds/videos.xml?user=BBCArabicNews"],["AlArabiya العربية - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&u=AlArabiya&duration_min=&duration_max=&format=Mrss"],["RT Arabic","https://www.youtube.com/feeds/videos.xml?user=RTarabic"],["RT Arabic","https://arabic.rt.com/rss/"]]},{"g":"Chaine Youtube National","f":[["Febrayer TV | فبراير تيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UCbCayPbm7dTpbyNOPuMsSfA"],["Satv ساتيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UChqMrfmNhv1CXZ_wNyCW4Fg"],["Alminassa24 المنصة","https://www.youtube.com/feeds/videos.xml?channel_id=UCWOPF3ec8ql-bld-q82fiSA"],["Le 7TV","https://www.youtube.com/feeds/videos.xml?channel_id=UCVoQmAQVGG2Ivl76EZpogFA"],["Hespress","https://www.youtube.com/feeds/videos.xml?user=HespressProd"],["Maroc Akhbar Yawmia","https://www.youtube.com/feeds/videos.xml?channel_id=UCqTeGEEBeQjJR6gWSmbB3sA"],["Le360Live","https://www.youtube.com/feeds/videos.xml?user=Le360Live"],["Aldar.ma الدار","https://www.youtube.com/feeds/videos.xml?channel_id=UCC1pl0Lv6dtncHSXH_P7CRw"],["Elhadat24 - الحدث24","https://www.youtube.com/feeds/videos.xml?channel_id=UCgSEgq68_QLSowMiP_w_uGQ"],["Hibapress","https://www.youtube.com/feeds/videos.xml?channel_id=UC8iF3lsanJr6kAvkQXUhwZQ"],["Télé Maroc","https://www.youtube.com/feeds/videos.xml?channel_id=UC6eBD5wxTbOdZbZSTlHKtVg"],["achewa9e3Tv - آش واقع تيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UCBblssVX8YzBSooIsTF_2Bw"],["فاس نيوز fesnews","https://www.youtube.com/feeds/videos.xml?channel_id=UCzrkQy8w0N26tZystno1WLQ"],["ألوانكم alwankoum","https://www.youtube.com/feeds/videos.xml?channel_id=UCyaDuI8K0Ln2vqgFHAovCDw"],["Achkayen Press","https://www.youtube.com/feeds/videos.xml?channel_id=UC4wl5Kd_b4ff6s6SijJJoOg"],["AlAyam24 الأيام","https://www.youtube.com/feeds/videos.xml?channel_id=UCi_zo9v8S7vzDvYQGhLEB0A"],["Belpresse - بلبريس","https://www.youtube.com/feeds/videos.xml?channel_id=UC1t7STmEw9MIrDCtFEWOjhQ"],["Chouftv - شوف تيفي","https://www.youtube.com/feeds/videos.xml?user=choufmedia"],["alyaoum24","https://www.youtube.com/feeds/videos.xml?user=alyaoum24"],["LeSiteinfo","https://www.youtube.com/feeds/videos.xml?channel_id=UCqF_il53wHyge7Z2SGzAHwg"],["Majala24 TV","https://www.youtube.com/feeds/videos.xml?channel_id=UCTGCfqDKEKhuPsWfv8LqcoA"],["Medi1TV","https://www.youtube.com/feeds/videos.xml?user=medi1TV"],["press tetouan","https://www.youtube.com/feeds/videos.xml?user=samiralkadiri"],["anfas press","https://www.youtube.com/feeds/videos.xml?channel_id=UCOhZEsGMKJ2PtxPmkoKQ9OQ"],["ihata TV إحاطة تيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UCg_KtrsqzEDoPA0Z-z8vu5Q"],["اخبـار يوميـة DailyNews","https://www.youtube.com/feeds/videos.xml?channel_id=UCt4wlXs6Ch3KNYpN7X6GJmA"],["Akhbarona TV","https://www.youtube.com/feeds/videos.xml?channel_id=UCS86-WPKGfg0nxcM1IG1Cqw"],["Nadorcity-Official","https://www.youtube.com/feeds/videos.xml?channel_id=UCLwNFWYTY_B72Tqc_7bPUCw"],["Chamal 7 شمال","https://www.youtube.com/feeds/videos.xml?channel_id=UCFzBlL1KZ1VdigJTHedm4fg"],["Aljarida24.ma","https://www.youtube.com/feeds/videos.xml?channel_id=UC6kOqZI2nyriirPrb4YgO7Q"],["Ahdath Info","https://www.youtube.com/feeds/videos.xml?channel_id=UCDYTclNxZ-5LdRP_jIbmvag"],["TanjaNews TV مجلة طنجة نيوز","https://www.youtube.com/feeds/videos.xml?channel_id=UCo2MWzikaiMsc5d8e16lCRA"],["أسفي أشكاين","https://www.youtube.com/feeds/videos.xml?channel_id=UCxboPa3uuS6KvyIwHo-mKmg"],["safi goud","https://www.youtube.com/feeds/videos.xml?channel_id=UCJ0H2j1uq6_GxELR0aLFofQ"],["Kech24","https://www.youtube.com/feeds/videos.xml?channel_id=UCHCJSdpqtpKzSaOBJ87NmNw"],["RIMAL TV","https://www.youtube.com/feeds/videos.xml?channel_id=UClc8QZvw2KXcHl8Tw9Pv0tg"],["Ouislane News ويسلان نيوز","https://www.youtube.com/feeds/videos.xml?channel_id=UCPgOi0tb58Cc5ZLWit2Kz3A"],["Tanja7com","https://www.youtube.com/feeds/videos.xml?channel_id=UCJvDb4q0sLWzAhQb94i93BA"],["HorizonTV.ma","https://www.youtube.com/feeds/videos.xml?channel_id=UCaBoNe8ZR43t3sLy70KUxiA"],["MATIN TV","https://www.youtube.com/feeds/videos.xml?user=lematinpointma"],["Kifache tv | كيفاش تيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UCDnHrNrivT4AkwJdAgE8ZCw"],["mowatine","https://www.youtube.com/feeds/videos.xml?channel_id=UCcFDkf5hpL-zE4lRyD-gAHg"],["أخبار الجالية - Akhbar Al Jaliya","https://www.youtube.com/feeds/videos.xml?channel_id=UCByHGTl6e-E3-V7EwmnBszQ"],["AHDAT NEWS","https://www.youtube.com/feeds/videos.xml?channel_id=UCX1QnVf6dzjmi7A2Xtjv3KA"],["Tanja24","https://www.youtube.com/feeds/videos.xml?channel_id=UCh-afy_XPEM86ZQRhMxXXUw"],["Rue20 com Officiel","https://www.youtube.com/feeds/videos.xml?user=20zanka"],["ADDAKIRA TV الذاكرة","https://www.youtube.com/feeds/videos.xml?channel_id=UC2FwR2XDme-jDq_dSKVCrfw"],["media live | ميديا لايف","https://www.youtube.com/feeds/videos.xml?user=mohammedialive"],["Mawtini Press","https://www.youtube.com/feeds/videos.xml?channel_id=UCDTla1wUxRvt0iawudxBucw"],["Infos Tanger","https://www.youtube.com/feeds/videos.xml?channel_id=UC1q9LxY7Tb_tdbrcXVMLiXw"],["وَلدْ الشَّعبْ أونْ لاَيْنْ","https://www.youtube.com/feeds/videos.xml?channel_id=UC82ZsIDy48eUhV7-g_qvHyg"],["موقع هوية بريس","https://www.youtube.com/feeds/videos.xml?user=howiyapress"],["الدار البيضاء الحي المحمدي","https://www.youtube.com/feeds/videos.xml?channel_id=UC1e7SUnE53avuHTcPYAUfVw"],["اخبار الريف","https://www.youtube.com/feeds/videos.xml?channel_id=UCqd407eHJYEmik382rQGOUg"],["hadatcom","https://www.youtube.com/feeds/videos.xml?channel_id=UCmlNKXHE_hEErTuFR5t0Cow"],["موقع الواجهة","https://www.youtube.com/feeds/videos.xml?channel_id=UCOi7RujYKolNTbZUUTweexw"],["Alwatania Presse","https://www.youtube.com/feeds/videos.xml?channel_id=UCO26UJAt07G9N-Xh8wPLyqg"],["Noonpresse","https://www.youtube.com/feeds/videos.xml?channel_id=UCxsX_Sv52UqYKskJj3rwsjw"],["Maroc News Line","https://www.youtube.com/feeds/videos.xml?channel_id=UC3J9eIvEKpd8qpk9qj7Ix1A"],["casaoui tv","https://www.youtube.com/feeds/videos.xml?channel_id=UCJgBwCLixH3xuzY_sZ5b0sQ"],["Anwar Press","https://www.youtube.com/feeds/videos.xml?channel_id=UCNSSUt9VqAp7u6Fp7KZ4RYQ"],["marrakechalaan","https://www.youtube.com/feeds/videos.xml?user=marrakechalan"],["marrakechalaan","https://www.youtube.com/feeds/videos.xml?channel_id=UC2hnhRAUC6buR3PvAiJuqLQ"],["Taxi News","https://www.youtube.com/feeds/videos.xml?channel_id=UCNvyJgFgBUzAO30OJ8NC2OQ"],["JAWJAB","https://www.youtube.com/feeds/videos.xml?channel_id=UCY8aIvM10Tpl8xW4pkTp_Ng"],["zapping 2019","https://www.youtube.com/feeds/videos.xml?channel_id=UCuatBTn8CJxBL145K1dkXhQ"],["Infomédiaire Tv","https://www.youtube.com/feeds/videos.xml?user=InfomediaireMaroc"],["Agadir Tv","https://www.youtube.com/feeds/videos.xml?user=TvAgadir"],["anp press","https://www.youtube.com/feeds/videos.xml?user=srairo"],["apapress","https://www.youtube.com/feeds/videos.xml?user=agenceapapress"],["Hespress Français","https://www.youtube.com/feeds/videos.xml?channel_id=UC5NuwYPinp-LJxAEgn38xDQ"],["Kech TV","https://www.youtube.com/feeds/videos.xml?channel_id=UCSspGS27U-IzwQ6-i6mVOug"],["الـجـهويـة بريــس - Jihawia Presse","https://www.youtube.com/feeds/videos.xml?channel_id=UCvWgJLjSpTvlcjO9txKySnQ"],["Sahifa24","https://www.youtube.com/feeds/videos.xml?user=bigzakaria"],["Sahifa24 - صحيفة24","https://www.youtube.com/feeds/videos.xml?channel_id=UC0GeDZJcAC4O3FboYiCzQ7Q"],["B.Z TUBE","https://www.youtube.com/feeds/videos.xml?channel_id=UC6EYOhhGeObGzAWsYhyD81Q"],["أخبار أرض بلادي ardbladi","https://www.youtube.com/feeds/videos.xml?channel_id=UCenlmW4aKUZnJfqW63e_XLg"],["alanoual presse","https://www.youtube.com/feeds/videos.xml?channel_id=UC7noUzDdnhWBZRpIVgoGCBQ"],["fne TD","https://www.youtube.com/feeds/videos.xml?channel_id=UCVGGX8-B7GR59M9K-PySfxw"],["zoomnews tv","https://www.youtube.com/feeds/videos.xml?channel_id=UCNM6XlftEoZoJ7IWB0Qgpkw"],["Akhbar MRC أخبار","https://www.youtube.com/feeds/videos.xml?channel_id=UCETgI0oomSDJhWzdeVOCWXQ"],["Soltana - سلطانة","https://www.youtube.com/feeds/videos.xml?channel_id=UCRDs06-t5cL9StAKy2-_axg"],["صوت الحقيقة","https://www.youtube.com/feeds/videos.xml?channel_id=UCjWeKdg_Nx813U0KsY1DByQ"],["حضي راسك - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCa6W3bY7gB0ZkkYe8MgvEdg&duration_min=&duration_max=&format=Mrss"],["صوت تمارة - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCyO4N9LUySAaP7rveo_c-yw&duration_min=&duration_max=&format=Mrss"],["لسان البحار lissan albahhar - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCjGhu5jzuHrpnsDxPya3H5w&duration_min=&duration_max=&format=Mrss"],["أخبار اليوم - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCzd_2DIc1YkHhICK1PSgXyw&duration_min=&duration_max=&format=Mrss"],["اخبار المغرب - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCHq9FPFwlkFDcgLFTTiGPsg&duration_min=&duration_max=&format=Mrss"],["الركن السياسي","https://www.youtube.com/feeds/videos.xml?channel_id=UCLHkXPx40x-5HNWeECbKJ3Q"],["العمق المغربي - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UC67nmHAaEmYiLHjQQm1SXdw&duration_min=&duration_max=&format=Mrss"],["الـجـهويـة بريــس - Jihawia Presse - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCvWgJLjSpTvlcjO9txKySnQ&duration_min=&duration_max=&format=Mrss"],["Abdellah rhioui احداث تمارة :في خضم الحدث.","https://www.youtube.com/feeds/videos.xml?channel_id=UCrrnc88LwbhlXi3H9PkYoIw"],["achewa9e3Tv - آش واقع تيفي - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCBblssVX8YzBSooIsTF_2Bw&duration_min=&duration_max=&format=Mrss"],["Akhbar Maghribiya - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCpjhi9lClchnXp1aAHQg7fg&duration_min=&duration_max=&format=Mrss"],["Akhbar maroc اخبار المغرب - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCVaCrVj0wXkHUU57H-JoqZQ&duration_min=&duration_max=&format=Mrss"],["Akhbar Settat","https://www.youtube.com/feeds/videos.xml?channel_id=UC_I-k1TGZapN-QeHVE9WMqg"],["akher khabar - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UC1h-UpRTv2qvo52V8YBQyMw&duration_min=&duration_max=&format=Mrss"],["alaoual presse","https://www.youtube.com/feeds/videos.xml?channel_id=UCTEhK5tnXU1LDJekYcyd_8g"],["Aljarida الجريدة - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCo6Jw1k1B5WkeuxT6TiM9lw&duration_min=&duration_max=&format=Mrss"],["Alkhabariya- الخبرية","https://www.youtube.com/feeds/videos.xml?channel_id=UCttwJi-MdVD-lMd6VnNTiXg"],["ayapresse com","https://www.youtube.com/feeds/videos.xml?channel_id=UC0vj1kBr3iJx7dVrhSrS2DA"],["Barlamane.com - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCRZf0mP_Y__iN6Wc8445Y6w&duration_min=&duration_max=&format=Mrss"],["Belpresse - بلبريس - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UC1t7STmEw9MIrDCtFEWOjhQ&duration_min=&duration_max=&format=Mrss"],["CAP24 TV كاب 24 تيفي - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCVXl7tb_6IXDt3Gl1ZkjJ9A&duration_min=&duration_max=&format=Mrss"],["Cawalisse Alyoume - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&u=cawalisselive&duration_min=&duration_max=&format=Mrss"],["ECHO24 TV - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCIDTUvzjtGcmgagPDjiP1kA&duration_min=&duration_max=&format=Mrss"],["EcoActu Eco - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCKupdT65wHaVbqnf6zHysNg&duration_min=&duration_max=&format=Mrss"],["EFE ARABE - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UC2c4568BevJb_bL3eLxlUAg&duration_min=&duration_max=&format=Mrss"],["Febrayer TV | فبراير تيفي - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&u=febrayertv&duration_min=&duration_max=&format=Mrss"],["fes tv1","https://www.youtube.com/feeds/videos.xml?channel_id=UCFXJGtRN54L356iLQAPhNnQ"],["GOUD TV","https://www.youtube.com/feeds/videos.xml?channel_id=UC5KA6-w3CREqiDWW6Yq-z2w"],["H24Info.ma - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&u=H24InfoTV&duration_min=&duration_max=&format=Mrss"],["hibazoom TV - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCcCkSDrx9EbPOfT00IUnZCA&duration_min=&duration_max=&format=Mrss"],["La Nouvelle Tribune","https://www.youtube.com/feeds/videos.xml?channel_id=UCI7oJOHnsb7Fma6vW6wlyDQ"],["Le Desk - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCotxlsq6m0zZxqjYhYZ9AMA&duration_min=&duration_max=&format=Mrss"],["LE12 TV","https://www.youtube.com/feeds/videos.xml?channel_id=UC9U4OwH5gSa2OAvuq4SByaA"],["Live","https://www.youtube.com/feeds/videos.xml?channel_id=UC4R8DWoMoI7CAwX8_LjQHig"],["Ma Tvpress","https://www.youtube.com/feeds/videos.xml?channel_id=UCTo8Q9iBFXZ3HRRKgzbvPKw"],["Maghreb Voices - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCXYxz5sJb5bGSi55yT77-QQ&duration_min=&duration_max=&format=Mrss"],["MAPTVNEWS - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&u=MAPTVMaroc&duration_min=&duration_max=&format=Mrss"],["maroc news","https://www.youtube.com/feeds/videos.xml?user=khaledhosny1"],["MeknesTV مكناس تيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UCUxx8eM1_H-VIqhftqlPMxg"],["MFM RADIO MAROC - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCFGC3iySyVURobB8-49Iz6A&duration_min=&duration_max=&format=Mrss"],["Mobachir - مباشر - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UC69E5IJIZXXFxZl6Q3cQTlA&duration_min=&duration_max=&format=Mrss"],["Morocco News","https://www.youtube.com/feeds/videos.xml?channel_id=UCGpXVJgX6o4zTJIoRGE8yYw"],["sawt alhakika - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCCF2dQ3DTa0pg1FDzn0eVwQ&duration_min=&duration_max=&format=Mrss"],["Tanja - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UC-Sb33n6vQJyWYyn8nOwLpA&duration_min=&duration_max=&format=Mrss"],["Tanja24 - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCh-afy_XPEM86ZQRhMxXXUw&duration_min=&duration_max=&format=Mrss"],["Tanja7videos - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UCJvDb4q0sLWzAhQb94i93BA&duration_min=&duration_max=&format=Mrss"],["Albab Tv - الألباب تيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UCC92uaBu37_iMlyR30PqYCw"],["كواليس تيفي Cawalisse TV","https://www.youtube.com/feeds/videos.xml?channel_id=UCQUQM9hX4qh5nlKWk-8omXw"],["MaghrebTVchannel","https://www.youtube.com/feeds/videos.xml?channel_id=UCx5ZJpXMmUdzpbq15N-J1Vw"],["ChoufTV Live","https://www.youtube.com/feeds/videos.xml?channel_id=UCfnCCPHhYZS8SlWiUMI5LHg"],["Barlamane.com","https://www.youtube.com/feeds/videos.xml?channel_id=UCRZf0mP_Y__iN6Wc8445Y6w"],["العمق المغربي","https://www.youtube.com/feeds/videos.xml?channel_id=UC67nmHAaEmYiLHjQQm1SXdw"],["SaisPlus Tv","https://www.youtube.com/feeds/videos.xml?channel_id=UCiuMTkEygQjanDnD1VHvZ3Q"],["AABBIR","https://www.youtube.com/feeds/videos.xml?channel_id=UCHKaEeqJklBz4MXOrEmBVUw"],["Le360","https://www.youtube.com/feeds/videos.xml?channel_id=UCGYE6-D0--78oXa4wDiOk6g"],["sefroupress صفروبريس","https://www.youtube.com/feeds/videos.xml?channel_id=UCOlAeUPmL6dvjoFVQU_rHzw"],["Tanjaoui طنجاوي - YouTube","https://bridge.suumitsu.eu/?action=display&bridge=Youtube&c=UC_G3oaBi2XkdmQ_QSM-7wDQ&duration_min=&duration_max=&format=Mrss"],["TelQuel Arabe","https://www.youtube.com/feeds/videos.xml?channel_id=UCxNeNTTglB1zojqPXvpZycw"]]},{"g":"Chaine YTB","f":[["Radio Sintonía","https://radiosintonia.com/feed/"],["Nushatta Foundation","https://www.youtube.com/feeds/videos.xml?user=nochata1"],["moul lbberaka","https://www.youtube.com/feeds/videos.xml?channel_id=UCl86qbY7fEv8nTuFbLk-0ww"],["Le Reporter Express","https://www.youtube.com/feeds/videos.xml?channel_id=UCGOupA4okbC4ngsWi3xxZ9A"],["Hassan Hocine","https://www.youtube.com/feeds/videos.xml?channel_id=UC_D8JuwiRHbZ4fwJkq5vFQw"],["Front Polisario en France Sahara Libre","https://www.youtube.com/feeds/videos.xml?channel_id=UC_6cAMUtrE9AD-lWbbAYfAw"],["Equipemedia Sahara","https://www.youtube.com/feeds/videos.xml?user=EquipeMedia"],["Belkezize Tachfine","https://www.youtube.com/feeds/videos.xml?user=belkezize"],["ali lahrouchi","https://www.youtube.com/feeds/videos.xml?channel_id=UCdhAL5YSPVdmGtk6V7oLPCA"],["الجمهورية المغربية","https://www.youtube.com/feeds/videos.xml?channel_id=UCmXizjEdK361SVQtXWr1SzQ"],["عبد الحفيظ","https://www.youtube.com/feeds/videos.xml?channel_id=UCdDzDxU5ktVobiirn1obAtg"],["Mustapha ELAMIRI","https://www.youtube.com/feeds/videos.xml?channel_id=UC_ub08pUAz-vVO0rH6tLnEw"],["القاضي محمد قنديل","https://www.youtube.com/feeds/videos.xml?channel_id=UCZ8Xx1Wxb1FC6f69EBanG2A"],["قناة المحترف | Almohtarif channel","https://www.youtube.com/feeds/videos.xml?user=geekraghib"],["القناة الرسمية للإعلامي معتز مطر","https://www.youtube.com/feeds/videos.xml?channel_id=UCum7DSqLYPc23jsyds-X97Q"],["Abderrahim El Manar Esslimi","https://www.youtube.com/feeds/videos.xml?channel_id=UCbOkKlisqgrXy3I_ixHsyYQ"],["Abdeslam AMIRI Officiel","https://www.youtube.com/feeds/videos.xml?channel_id=UClmAqcONNOblKfhNDeB_JuQ"],["Aji-Tfham","https://www.youtube.com/feeds/videos.xml?channel_id=UC9JyBC7MshDg1uTyhm3UX3g"],["Hassan Ait Bihi","https://www.youtube.com/feeds/videos.xml?channel_id=UCerR7RrAb5ChHHXZgTOi55w"],["Gendarme Touil Youssef","https://www.youtube.com/feeds/videos.xml?channel_id=UCvTHDSdxow6mWNIp5XpxNYQ"],["M RADI محمد راضي الليلي Ellili","https://www.youtube.com/feeds/videos.xml?channel_id=UCC2vk5GvUHuHxHiOwnvm4Jg"],["MCMXL SIEGFRIED حسن المغربي","https://www.youtube.com/feeds/videos.xml?channel_id=UCGCc8DrNtLLEUnaedokiyig"],["Mohammed TIJJINI","https://www.youtube.com/feeds/videos.xml?channel_id=UCK908QzJ2s76wCzmJrXB2oQ"],["Mustapha Swinga officiel","https://www.youtube.com/feeds/videos.xml?user=mustaphaswinga"],["TOUHFA SHOW","https://www.youtube.com/feeds/videos.xml?channel_id=UCG0ItrBECaZE9NsHXxb6PnQ"],["Younes MesRar l الدحيح المغربي","https://www.youtube.com/feeds/videos.xml?channel_id=UC9OMoDj1VIhUJVI1XX6UY6g"]]},{"g":"P.ibé","f":[["El Pueblo de Ceuta - Portada","https://www.elpueblodeceuta.es/rss/"],["ElConstitucional.es - Más que un periódico","https://www.elconstitucional.es/uploads/feeds/feed_el-constitucional_es.xml"],["Antena 3 - La Televisión Líder en España | Noticias, Programas y Series","https://www.antena3.com/rss/347795.xml"],["laSexta - Noticias y programas de televisión en directo y online","https://www.lasexta.com/rss/348128.xml"],["Teleceuta","https://teleceuta.com/feed/"],["Democrata | Meio político de referência para quem decide","https://www.democrata.es/uploads/feeds/feed_democrata_pt.xml"],["Démocrate | Média politique de référence pour ceux qui décident","https://www.democrata.es/uploads/feeds/feed_democrata_fr.xml"],["Demócrata | Erreferentziazko komunikabide politikoa erabakitzen dutenentzat","https://www.democrata.es/uploads/feeds/feed_democrata_eu.xml"],["Demócrata | Global politics and public policy news","https://www.democrata.es/uploads/feeds/feed_democrata_en.xml"],["Demócrata | Política i polítiques públiques","https://www.democrata.es/uploads/feeds/feed_democrata_ca.xml"],["Democratico | Mezzo politico di riferimento per coloro che decidono","https://www.democrata.es/uploads/feeds/feed_democrata_it.xml"],["Demócrata | Medio político de referencia para los que deciden","https://www.democrata.es/uploads/feeds/feed_democrata_es.xml"],["Marruecos - El Faro de Ceuta","https://elfarodeceuta.es/marruecos/feed/"],["Tribunales y justicia - El Faro de Ceuta","https://elfarodeceuta.es/tribunales-justicia/feed/"],["lavozdelsur.es","https://www.lavozdelsur.es/feed"],["Canal Sur - Portada","https://www.canalsur.es/rss/"],["El Pespunte :: Últimas noticias","https://www.elpespunte.es/rss/"],["RSS - Noticias de COPE","https://www.cope.es/api/es/news/rss.xml"],["Mundo","http://rss.elconfidencial.com/mundo/"],["Rss de El Confidencial","http://rss.elconfidencial.com/"],["El Periódico - politica","http://www.elperiodico.com/es/rss/politica/rss.xml"],["El Periódico - internacional","http://www.elperiodico.cat/ca/rss/internacional/rss.xml"],["El Periódico - politica","http://www.elperiodico.cat/ca/rss/politica/rss.xml"],["El Periódico - internacional","http://www.elperiodico.com/es/rss/internacional/rss.xml"],["Acontece que no es poco con Nieves Concostrina","https://fapi-top.prisasd.com/podcast/playser/acontece_que_no_es_poco_1478/itunestfp/podcast.xml"],["The Objective","https://theobjective.com/feed/"],["EL MUNDO - Diario online líder de información en español","https://www.elmundo.es/rss/googlenews/portada.xml"],["mujerhoy","http://www.mujerhoy.com/rss/feed/moda/tendencias"],["elnortedecastilla","https://www.elnortedecastilla.es/rss/2.0/?section=valladolid"],["Viento Sur","https://vientosur.info/feed/"],["Agenzia Nova","https://www.agenzianova.com/news/feed/"],["El Faro de Ceuta","https://elfarodeceuta.es/feed/"],["Hola.com - diario de actualidad, moda y belleza","https://www.hola.com/feeds/rss/es/any/any/50.xml"],["Invadidos","https://www.invadidos.com/feed"],["Demócrata","https://www.democrata.es/feed/"],["La Noción: Noticias de última hora","https://www.lanocion.es/rss-feed.xml"],["Defensa Seguridad y Sociedad","https://www.defensaseguridadysociedad.com/feed/"],["RSS de noticias de celebrities","http://www.mujerhoy.com/rss/feed/celebrities"],["Artículo 14","https://www.articulo14.es//feed"],["Descifrando la Guerra","https://www.descifrandolaguerra.es/feed/"],["Ceuta al Día :: Últimas noticias","https://www.ceutaldia.com/rss/"],["Noticias de Valencia, Alicante y Castellón","https://www.elperiodic.com/rss_general.xml"],["Moncloa","https://www.moncloa.com/feed/"],["Actualidad.es","https://www.actualidad.es/feed/"],["MASPALOMAS AHORA","https://maspalomasahora.com/coverrss"],["Última Hora El Cierre Digital","https://elcierredigital.com/rss/last-posts"],["Diario de Sevilla - Portada","https://www.diariodesevilla.es/rss/"],["LoQueSomos","https://loquesomos.org/feed/"],["Segoviaudaz.es","https://segoviaudaz.es/feed/"],["Diario de Almería - Portada","https://www.diariodealmeria.es/rss/"],["menorca al día","https://menorcaaldia.com/feed/"],["mares30","https://mares30.com//feed"],["Historias – TN8 – Noticias de Nicaragua y El Mundo","https://www.tn8.tv/web-stories/feed/"],["TN8 – Noticias de Nicaragua y El Mundo","https://www.tn8.tv/feed/"],["Política Exterior","https://www.politicaexterior.com/feed/"],["lamarea.com","https://www.lamarea.com/feed/"],["Mundo Obrero","https://mundoobrero.es/feed/"],["NR | Periodismo alternativo","https://nuevarevolucion.es/feed/"],["Noticias Prensa Latina","https://www.prensa-latina.cu/feed/"],["El Faradio | Periodismo que cuenta","https://www.elfaradio.com/feed/"],["Voces del Mundo","https://vocesdelmundoes.com/feed/"],["La Nueva España - General","https://www.lne.es/rss/"],["RSS de noticias de Ultima Hora","http://www.ideal.es/rss/2.0/?section=ultima-hora"],["RSS de noticias de","http://www.diariovasco.com/rss/atom/?seccion=gipuzkoa"],["RSS de noticias de","http://www.eldiariomontanes.es/rss/atom/?seccion=cantabria"],["RSS de noticias de","http://www.diariosur.es/rss/atom/?seccion=malaga"],["VilaWeb","https://www.vilaweb.cat//feed"],["Mallorca Daily Bulletin","https://www.majorcadailybulletin.com/feed.rss"],["El Punt Avui - Barcelona","https://www.elpuntavui.cat/barcelona.feed?type=rss"],["Diario de actualidad con independencia y compromiso con la información","https://www.diario16plus.com/uploads/feeds/feed_diario-16_es.xml"],["Diari de Girona - General","https://www.diaridegirona.cat/rss/"],["eldia.es - General","https://www.eldia.es/rss/"],["Rebelion","https://rebelion.org/feed/"],["PÚBLICO","http://feeds.feedburner.com/Publicorss"],["Portada","https://www.marca.com/rss/googlenews/portada.xml"],["HOY Extremadura a diario con noticias y última hora del periódico y la edición digital","https://www.hoy.es/portada.xml"],["HERALDO.ES - Lo último","http://www.heraldo.es/index.php/mod.portadas/mem.rss"],["Faro de Vigo - General","https://www.farodevigo.es/rss/"],["Euro Weekly News Spain","https://www.euroweeklynews.com/feed/"],["huffingtonpost.es","https://www.huffingtonpost.es/feeds/index.xml"],["El Periódico - portada","https://www.elperiodico.com/es/rss/rss_portada.xml"],["Portada // expansion","https://e00-expansion.uecdn.es/rss/portada.xml"],["España","https://rss.elconfidencial.com/espana/"],["The Local","https://feeds.thelocal.com/rss/es"],["EITB Euskal Irrati Telebista","https://www.eitb.eus/eu/rss/sitemaps/last_changes/"],["RSS | naiz.eus","https://www.naiz.eus/eu/rss/news.rss"],["El Periódico de la Energía","https://elperiodicodelaenergia.com/feed/"],["Telecinco | Noticias de última hora, realities, programas y series","http://www.telecinco.es/rss.xml"],["Europa Sur - Portada","https://www.europasur.es/rss/"],["RSS de noticias de ultima-hora","https://www.abc.es/rss/2.0/ultima-hora/"],["Infobae","https://www.youtube.com/feeds/videos.xml?channel_id=UCvsU0EGXN7Su7MfNqcTGNHg"],["elespanol - Home","https://www.elespanol.com/rss/"],["Atalayar  - Las claves del mundo en tus manos","https://atalayar.com/rss.xml"],["Confidencial Digital :: Últimas noticias","https://www.elconfidencialdigital.com/rss/"],["El Debate","https://www.eldebate.com/rss/home.xml"],["La Provincia - Diario de Las Palmas - General","https://www.laprovincia.es/rss/"],["El Periódico - ultimas-noticias","https://www.elperiodico.com/es/rss/ultimas-noticias/rss.xml"],["Portada // elmundo","https://e00-elmundo.uecdn.es/rss/portada.xml"],["Marruecos - Noticias en El Faro de Melilla","https://elfarodemelilla.es/marruecos/feed/"],["\"marruecos when:1d\" - Google News","https://news.google.com/rss/search?hl=es&gl=ES&ceid=ES%3Aes&oc=11&q=marruecos%20when%3A1d"],["elDiario.es - Marruecos","https://www.eldiario.es/rss/category/tag/1000874/"],["Marruecos – okdiario.com","https://okdiario.com/noticias/marruecos/feed"],["Europa Press","https://www.europapress.es/rss/rss.aspx?buscar=marruecos"],["The Objective","https://theobjective.com/feed"],["MelillaHoy","https://melillahoy.es/feed/"],["elespanol - Marruecos","https://www.elespanol.com/rss/lugares/marruecos/"],["La Razón - Diario de noticias y actualidad en España y el mundo","https://www.larazon.es/?outputType=xml"],["Mundo","https://rss.elconfidencial.com/mundo/"],["Últimas noticias sobre Marruecos en El Independiente","https://www.elindependiente.com/etiquetas/marruecos/feed/"],["LA GACETA","https://gaceta.es/feed/"],["Portada // marca","https://e00-marca.uecdn.es/rss/portada.xml"],["EL PAÍS: el periódico global","https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"],["Portada","https://www.lavanguardia.com/rss/home.xml"],["El Faro de Melilla","https://elfarodemelilla.es/feed/"],["Periodista Digital","https://www.periodistadigital.com/feed/"],["Vozpópuli","https://www.vozpopuli.com//feed"],["ElPlural.com - Diario digital progresista","https://www.elplural.com/uploads/feeds/feed_elplural_es.xml"],["RSS de noticias de portada","https://www.abc.es/rss/2.0/portada/"],["Deia - General","https://www.deia.eus/rss/"],["elDiario.es - elDiario.es","https://www.eldiario.es/rss/"],["Diario de Cádiz - Home","https://www.diariodecadiz.es/rss/"],["20MINUTOS.ES - Lo último","https://www.20minutos.es/rss/"],["La Opinión de Murcia - General","https://www.laopiniondemurcia.es/rss/"],["Ultima Hora","https://www.ultimahora.es/feed.rss"],["Diario de Noticias de Navarra - General","https://www.noticiasdenavarra.com/rss/"],["Diario de León","https://www.diariodeleon.es/rss/home.xml"],["Edición General - El Salto","https://www.elsaltodiario.com/general/feed"],["Ceuta Actualidad :: Últimas noticias","https://www.ceutaactualidad.com/rss/"],["Maldita.es — Periodismo para que no te la cuelen","https://maldita.es/feed"],["El Independiente","https://www.elindependiente.com/feed/"],["Granada Hoy - Portada","https://www.granadahoy.com/rss/"],["Cinco Días: economía y mercados","https://feeds.elpais.com/mrss-s/pages/ep/site/cincodias.elpais.com/portada"],["El Periódico de España - portada","https://www.epe.es/es/rss/rss_portada.xml"],["Ara en Castellano - Portada","https://es.ara.cat/rss/"],["okdiario.com","https://okdiario.com/feed"],["rtve","https://www.rtve.es/rss/temas_noticias.xml"],["RSS de noticias de portada","http://www.lavozdigital.es/rss/2.0/portada/"]]},{"g":"Env","f":[["الصفحة الرئيسية - MINISTERE DE LA TRANSITION ENERGETIQUE ET DU DEVELOPPEMENT DURABLE    وزارة الانتقال الطاقي والتنمية المستدامة","http://www.environnement.gov.ma/ar/?format=feed&type=rss"],["Map Ecology","https://mapecology.ma/feed/"]]},{"g":"GR-YTB","f":[["الدرك الملكي","https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AF%D8%B1%D9%83+%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A&sp=EgIIAg%253D%253D"],["الجدارمية","https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AC%D8%AF%D8%A7%D8%B1%D9%85%D9%8A%D8%A9&sp=EgIIAg%253D%253D"],["جضارمية","https://www.youtube.com/results?search_query=%D8%AC%D8%B6%D8%A7%D8%B1%D9%85%D9%8A%D8%A9&sp=CAI%253D"],["جدارمية","https://www.youtube.com/results?search_query=%D8%AC%D8%AF%D8%A7%D8%B1%D9%85%D9%8A%D8%A9&sp=EgIIAg%253D%253D"],["الجنرال  حرمو","https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AC%D9%86%D8%B1%D8%A7%D9%84++%D8%AD%D8%B1%D9%85%D9%88&sp=EgIIAg%253D%253D"],["قائد الدرك الملكي","https://www.youtube.com/results?search_query=%D9%82%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%AF%D8%B1%D9%83+%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A&sp=EgIIAg%253D%253D"],["gendarmerie royale marocaine","https://www.youtube.com/results?search_query=gendarmerie+royale+marocaine&sp=EgIIAg%253D%253D"],["الدرك","https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AF%D8%B1%D9%83&sp=CAISBAgCEAFCBAgBEgA%253D"],["الدرك الملكي","https://www.youtube.com/results?search_query=%D8%A7%D9%84%D8%AF%D8%B1%D9%83+%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A&sp=CAISBAgCEAFCBAgBEgA%253D"],["قائد الدرك","https://www.youtube.com/results?search_query=%D9%82%D8%A7%D8%A6%D8%AF+%D8%A7%D9%84%D8%AF%D8%B1%D9%83&sp=CAISBAgCEAFCBAgBEgA%253D"],["هرمو","https://www.youtube.com/results?search_query=%D9%87%D8%B1%D9%85%D9%88&sp=CAISBAgCEAFCBAgBEgA%253D"],["حرمو","https://www.youtube.com/results?search_query=%D8%AD%D8%B1%D9%85%D9%88&sp=EgIIAkIECAESAA%253D%253D"],["دركي","https://www.youtube.com/results?search_query=%D8%AF%D8%B1%D9%83%D9%8A&sp=CAISBAgCEAFCBAgBEgA%253D"],["والدرك","https://www.youtube.com/results?search_query=%D9%88%D8%A7%D9%84%D8%AF%D8%B1%D9%83&sp=CAISAhAB"],["gendarmerie royale","https://www.youtube.com/results?search_query=gendarmerie+royale&sp=CAISBAgCEAE%253D"]]},{"g":"A SUIVRE","f":[["Hicham Jerando","https://www.youtube.com/feeds/videos.xml?channel_id=UCAiWQSlaZ23Rd_Tx6vPgnsg"],["abdelmejid.lfercha.tounarti","https://www.facebook.com/abdelmejid.lfercha.tounarti"],["Abderrahim bouaida","https://www.facebook.com/D.bouaida/"],["حميد hamid elmahdaouy المهدوي","https://www.youtube.com/feeds/videos.xml?channel_id=UCZachh7w2XIr-N3UEPuaIrw"],["GenZ 212","https://www.facebook.com/profile.php?id=61581221116409"],["Abdelmejid Lfercha Tounarti","https://www.youtube.com/feeds/videos.xml?channel_id=UCjVDibU7g8yOBcmDDhp-1pg"],["الريف 24","https://www.facebook.com/Rif24.ne"],["الكلمة","https://www.youtube.com/feeds/videos.xml?channel_id=UC6o6YHqPYWN8zf64dn0348Q"],["Genz212","https://www.facebook.com/profile.php?id=61581713843912"],["tahadi.info","https://www.facebook.com/profile.php?id=61569251619514"],["بوسكورة نيوز","https://www.facebook.com/profile.php?id=61579969150859"],["النادي التنسيقي الاخوي لمتقاعدي الدرك الملكي | Facebook","https://www.facebook.com/groups/620466402757899/"],["الجالية المغربية بايطاليا","https://www.facebook.com/profile.php?id=61574962135873"],["َAnas Tube","https://www.youtube.com/feeds/videos.xml?channel_id=UCC74MjISiZNJOFzEOnKq7RQ"],["اكادير وسط الظلام بلا قيود","https://www.facebook.com/profile.php?id=61566418889510"],["الفرشة | Lfercha","https://www.youtube.com/feeds/videos.xml?channel_id=UCVHOzQZr7rD8esUNx4HAXmQ"],["بوسكورة نيوز","https://www.facebook.com/bouskoraneyouz"],["Mohamed Reda Taoujni","https://www.youtube.com/feeds/videos.xml?channel_id=UCWVYlVT3eckMbozWoAeDXWw"],["تحدي tahadi","https://www.facebook.com/profile.php?id=61566847003992"],["المنظمة المغربية لحقوق الإنسان ومحاربة الفساد الأمانة العامة","https://www.facebook.com/profile.php?id=100066923641205"],["Mohamed Reda Taoujni","https://www.facebook.com/mohamedreda.taoujni"],["الجالية المغربية بإيطاليا","https://www.facebook.com/profile.php?id=100059635087502"],["tahadi تحدي","https://www.youtube.com/feeds/videos.xml?channel_id=UCs3rU2CLNnP6CNK44NbQ1-w"],["FAR MAROC","https://www.facebook.com/profile.php?id=61553506259981"],["التنسيقية الوطنية لرجال الدرك الملكي ضحايا الشطط الإداري","https://www.facebook.com/groups/1080940319356222/?sorting_setting=CHRONOLOGICAL"],["رجال الدرك الــــمـــنــســيــون","https://www.facebook.com/sauvetagecage"],["Marouane Zeryouh","https://www.youtube.com/feeds/videos.xml?channel_id=UCetbFL81YfGtT2F2tUa-Jag"],["NeoMoroccans المغاربة الجدد","https://www.facebook.com/neomoroccans"],["Abdelmejid Lfercha Tounarti","https://www.facebook.com/profile.php?id=100092717734617"],["Mayssa Salama","https://www.youtube.com/feeds/videos.xml?channel_id=UC0-FK2rRTpMKESfBXKQ7VHg"],["Mayssa Salama Ennaji","https://www.facebook.com/SaintMayssa"],["i3lamtv - إعلام تيفي","https://www.youtube.com/feeds/videos.xml?channel_id=UCzDEWfomhnVwJBjpsmslL1Q"],["Achraf Belmoudden","https://www.facebook.com/achraf.belmoudden.journaliste/"],["عبد الله النهاري","https://www.facebook.com/p/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D9%84%D9%84%D8%B4%D9%8A%D8%AE-%D8%B9%D8%A8%D8%AF-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%B1%D9%8A-100095314331193/"]]},{"g":"Divers","f":[["Facebook | Facebook","Abdelmejid Tounarti"]]}];
+const FOLDER_LABEL = {'National FR':'🇲🇦 Maroc · Français (National FR)','National AR':'🇲🇦 المغرب · العربية (National AR)','Act.International':'🌍 Actu internationale (FR)','International Arabe':'🌍 دولي · عربي','Algérie':'🇩🇿 Algérie','Sahara':'🏜️ Sahara','Chaine Youtube Inter':'▶️ YouTube · international','Chaine Youtube National':'▶️ YouTube · national','Chaine YTB':'▶️ YouTube · divers','P.ibé':'🇪🇸 Presse ibérique (P.ibé)','Env':'🌱 Environnement','A SUIVRE':'👁️ À suivre','GR-YTB':'▶️ YouTube · GR','Divers':'📂 Divers'};
+const normUrl = u => String(u).toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/\/feed/, '/feed').replace(/\/+$/, '');
+const oldW = {}; [...TABS.mafr.feeds, ...TABS.maar.feeds, ...TABS.local.feeds].forEach(f => f.urls.forEach(u => oldW[normUrl(u)] = f.w));
+const _old = {mafr: TABS.mafr.feeds, maar: TABS.maar.feeds};
+const mkFeed = ([n, u]) => F('o' + hs(u), n, oldW[normUrl(u)] || 5, u);
+const CATALOG = OPML.map(g => ({k: g.g, g: FOLDER_LABEL[g.g] || g.g, feeds: g.f.map(mkFeed)}));
+const folder = k => (CATALOG.find(c => c.k === k) || {feeds: []}).feeds;
+const ids = (...ks) => [...new Set(ks.flatMap(k => folder(k).map(f => f.id)))];
+/* onglet « Maroc · Français » : tous les flux du dossier National FR */
+const withOld = (k, dir) => { const nf = folder(dir), have = new Set(nf.flatMap(f => f.urls.map(normUrl))); TABS[k].feeds = [...nf, ..._old[k].filter(f => !f.g && !f.urls.some(u => have.has(normUrl(u)))), ..._old[k].filter(f => f.g)]; };
+withOld('mafr', 'National FR'); withOld('maar', 'National AR');   /* onglets nationaux = dossiers OPML + anciens flux absents du dossier */
+const CATMAP = {}; CATALOG.forEach(c => c.feeds.forEach(f => CATMAP[f.id] = f));
+const _have = new Set(); CATALOG.forEach(c => c.feeds.forEach(f => f.urls.forEach(u => _have.add(normUrl(u)))));
+const _extra = [...TABS.world.feeds, ...TABS.maar.feeds, ...TABS.local.feeds].filter(f => !f.g && !f.urls.some(u => _have.has(normUrl(u))));
+if (_extra.length){ CATALOG.push({k:'Autres', g:'🌐 Autres sources · مصادر أخرى', feeds:_extra}); _extra.forEach(f => CATMAP[f.id] = f); }
+const WALL = {}, PASS = new Set();
+Object.values(TABS).forEach(t => t.feeds.forEach(f => WALL[f.id] = f.w));
+Object.values(CATMAP).forEach(f => WALL[f.id] = f.w);
+
+/* Thèmes par défaut = règles Feedbro (mots-clés) + portée de chaque règle (tous les flux / dossiers) */
+const ALL_IDS = [...new Set(CATALOG.flatMap(c => c.feeds.map(f => f.id)))];
+const NAT_IDS = ids('National FR', 'National AR');
+const ES_IDS = ids('P.ibé');
+const K = (arr, gn) => arr.map(k => ({k, g: gn.includes(k)}));
+const DEFAULTS = [
+  {id:'fs', name:'🚔 FS', sel:ALL_IDS,
+   kws:K(["توقيف","اعتقال","الامن الوطني","الأمن الوطني","البوليس","مصالح الامن","الحموشي","عون سلطة","القوات المساعدة","قائد الملحقة","عامل إقليم"], ["الأمن الوطني","القوات المساعدة","الحموشي"])},
+  {id:'far', name:'🪖 FAR', sel:ALL_IDS,
+   kws:K(["القوات المسلحة الملكية","للقوات المسلحة الملكية","Forces armées royales","الجيش المغربي"], ["القوات المسلحة الملكية","Forces armées royales"])},
+  {id:'gr', name:'🛡️ الدرك الملكي', sel:ALL_IDS,
+   kws:K(["الدرك الملكي","دركي","قائد مركز الدرك","رجال الدرك","القائد العام للدرك الملكي","قائد الدرك الملكي","الجنرال دوكوردارمي","محمد حرمو","جوندارم","جدارمي","جدارمية","الجدارمية","اجودان","أجودان","mohamed haramou","général de corps d'armée","commandant la gendarmerie royale","gendarme","gendarmerie royale"], ["الدرك الملكي","gendarmerie royale","محمد حرمو"])},
+  {id:'es', name:'🇪🇸 Marruecos', sel:ES_IDS,
+   kws:K(["marruecos","marroqui","rey mohammed 6","rey mohamed vi","rey de marruecos","Mohamed VI","Marroquíes","marroquí","marroquíe"], ["marruecos","rey de marruecos"])},
+  {id:'fr', name:'👑 Famille Royale', sel:ALL_IDS,
+   kws:K(["Familia Real marroquí","Lalla Khadija","Moulay El-Hassan","Moulay El Hassan","Moulay Rachid","famille royale marocaine","Lalla Salma","lalla hasnaa","lalla asma","lalla meryem"], ["famille royale marocaine","Familia Real marroquí","Moulay El Hassan"])}
+];
+
+function regTopic(t){
+  const feeds = (t.sel || []).map(id => CATMAP[id]).filter(Boolean);
+  const gn = [];
+  t.kws.filter(x => x.g && x.k).slice(0, 6).forEach(x => {
+    const ar = /[؀-ۿ]/.test(x.k);
+    (ar ? [['ar','MA']] : [['fr','MA'],['es','ES']]).forEach(([hl, gl]) => gn.push(G('v_' + hs(x.k + hl), 'Google · ' + x.k, GNQ(x.k, hl, gl))));
+  });
+  t.feeds = [...feeds, ...gn];
+  t.fids = new Set(t.feeds.map(f => f.id));
+  t.match = kwMatcher(t.kws.map(x => x.k));
+  t.feeds.forEach(f => { WALL[f.id] = f.w; if (f.g) PASS.add(f.id); });
+}
+let TOPICS = [];
+try { TOPICS = (JSON.parse(localStorage.getItem('actus6_topics') || '[]') || []).filter(t => t && t.id && Array.isArray(t.kws)); } catch(e){}
+if (!TOPICS.length) TOPICS = JSON.parse(JSON.stringify(DEFAULTS));
+TOPICS.forEach(regTopic);
+const saveTopics = () => { try { localStorage.setItem('actus6_topics', JSON.stringify(TOPICS.map(t => ({id: t.id, name: t.name, kws: t.kws, sel: t.sel})))); } catch(e){} };
+try { if (!localStorage.getItem('actus7_mig')){ TOPICS.forEach(t => { t.sel = t.id === 'fs' ? ALL_IDS : [...new Set([...(t.sel || []), ..._extra.map(f => f.id)])]; regTopic(t); }); saveTopics(); localStorage.setItem('actus7_mig', '1'); } } catch(e){}
+TABS.veille = {label:'🔎 Veille · رصد', lang:'fr', dir:'ltr', regions:false, feeds:[]};
+
+/* ===================== ÉTAT ===================== */
+const ST = {};
+Object.keys(TABS).forEach(k => ST[k] = {byFeed: {}, stories: [], last: 0, busy: false, done: 0, region: -1, q: '', sort: 'new', shown: PAGE, loaded: false, timer: 0, tkSig: ''});
+ST.veille.topic = TOPICS[0].id;
+const curTopic = () => TOPICS.find(t => t.id === ST.veille.topic) || TOPICS[0];
+const feedsOf = tab => {                          /* veille : union des flux de tous les thèmes, chargés une seule fois */
+  if (tab !== 'veille') return TABS[tab].feeds;
+  const m = new Map(); TOPICS.forEach(t => t.feeds.forEach(f => m.set(f.id, f))); return [...m.values()];
+};
+let cur = 'world';
+
+function rawOf(tab, t){
+  const flat = Object.values(ST[tab].byFeed).flat();
+  if (tab !== 'veille') return flat;
+  t = t || curTopic();                           /* uniquement les flux cochés du thème, filtrés par ses mots-clés */
+  return flat.filter(i => !i.nd && t.fids.has(i.src) && (PASS.has(i.src) || i.hit === t.id || t.match(i)));
+}
+function rebuild(tab){
+  const S = ST[tab];
+  S.stories = build(rawOf(tab), null, MAX_AGE_H[tab] || 24);
+  S.loaded = S.stories.length > 0;
+}
+function schedule(tab){
+  const S = ST[tab]; if (S.timer) return;
+  S.timer = setTimeout(() => { S.timer = 0; rebuild(tab); if (tab === cur) draw(); }, 350);
+}
+function saveCache(tab){
+  try {
+    const pack = src => src.sort((a, b) => b.date - a.date).slice(0, 320)
+      .map(i => ({title: i.title, link: i.link, date: i.date, desc: i.desc.slice(0, 300), img: i.img, src: i.src, pn: i.pn, rank: i.rank, nd: i.nd}));
+    if (tab === 'veille') TOPICS.forEach(t => { try { localStorage.setItem('actus6_v_' + t.id, JSON.stringify({t: ST[tab].last, items: pack(rawOf(tab, t))})); } catch(e){} });
+    else localStorage.setItem('actus6_' + tab, JSON.stringify({t: ST[tab].last, items: pack(Object.values(ST[tab].byFeed).flat())}));
+    const lim = Date.now() - 3 * 864e5; for (const k in SEEN) if (SEEN[k] < lim) delete SEEN[k];
+    localStorage.setItem('actus4_seen', JSON.stringify(SEEN));
+  } catch(e){}
+}
+function loadVeilleCache(t){
+  try {
+    const c = JSON.parse(localStorage.getItem('actus6_v_' + t.id) || 'null'); if (!c || !c.items) return;
+    c.items.forEach(i => { if (!t.fids.has(i.src)) return; i.hit = t.id; const a = ST.veille.byFeed[i.src] || (ST.veille.byFeed[i.src] = []); if (!a.some(x => x.link === i.link)) a.push(i); });
+    if (!ST.veille.last) ST.veille.last = c.t || 0;
+  } catch(e){}
+}
+
+/* ===================== AFFICHAGE ===================== */
+function meta(st, L){
+  const l = st.lead, fresh = Date.now() - st.date < FRESH_MIN * 60000;
+  return '<div class="meta">' + (fresh ? '<span class="nb">' + L.fresh + '</span>' : '') +
+    (SHOW_SOURCE ? '<span class="src">' + esc(l.pn) + '</span>' : '') +
+    '<span>' + esc(ago(st.date, L)) + '</span>' +
+    (st.n > 1 ? '<span class="cv">' + esc(L.src(st.n)) + '</span>' : '') + '</div>';
+}
+const letter = st => esc((Array.from(st.lead.pn || '?')[0] || '?').toUpperCase());
+const imgTag = u => '<img src="' + esc(u) + '" alt="" loading="lazy" referrerpolicy="no-referrer">';
+const img = st => st.img ? '<div class="im" data-l="' + letter(st) + '">' + imgTag(st.img) + '</div>' : '<div class="im ph" data-l="' + letter(st) + '"></div>';
+const heroImg = st => st.img ? '<div class="im" data-l="' + letter(st) + '">' + imgTag(st.img) + '</div>' : '';
+const link = st => '<a dir="auto" href="' + esc(st.lead.link) + '" target="_blank" rel="noopener noreferrer">' + esc(st.lead.title) + '</a>';
+const heroHtml = (st, L) => '<article class="hero' + (st.img ? '' : ' noimg') + '">' + heroImg(st) + '<div class="tx">' + meta(st, L) + '<h2 dir="auto">' + link(st) + '</h2>' + (st.lead.desc ? '<div class="sn" dir="auto">' + esc(st.lead.desc) + '</div>' : '') + '</div></article>';
+const cardHtml = (st, L) => '<article class="card">' + img(st) + '<div class="tx">' + meta(st, L) + '<h3 dir="auto">' + link(st) + '</h3>' + (st.lead.desc ? '<div class="sn" dir="auto">' + esc(st.lead.desc) + '</div>' : '') + '</div></article>';
+const liveHtml = (list, L) => '<aside class="live"><h4><i></i>' + L.live + '</h4><ul>' + list.map(st =>
+  '<li><time>' + esc(hhmm(st.date, L)) + '</time><div dir="auto">' + link(st) + (SHOW_SOURCE ? '<span class="s">' + esc(st.lead.pn) + '</span>' : '') + '</div>' + (st.img ? '<div class="th">' + imgTag(st.img) + '</div>' : '') + '</li>').join('') + '</ul></aside>';
+
+function visible(tab){
+  const S = ST[tab], Tb = TABS[tab];
+  let list = S.stories;
+  if (S.region >= 0) list = list.filter(s => inRegion(s, REGIONS[S.region], Tb.lang));
+  if (S.q.trim()){ const q = norm(S.q.trim()); list = list.filter(s => s.items.some(i => norm(i.title + ' ' + i.desc).includes(q))); }
+  return [...list].sort(S.sort === 'new' ? (a, b) => b.date - a.date : (a, b) => b.score - a.score);
+}
+function drawBars(){
+  const Tb = TABS[cur], S = ST[cur], L = T[Tb.lang];
+  $('tabs').innerHTML = Object.keys(TABS).map(k => '<button role="tab" aria-selected="' + (k === cur) + '" class="' + (k === cur ? 'on' : '') + '" data-t="' + k + '">' + esc(TABS[k].label) + '</button>').join('');
+  $('sort').innerHTML = '<button data-s="new" class="' + (S.sort === 'new' ? 'on' : '') + '">' + L.live + '</button><button data-s="top" class="' + (S.sort === 'top' ? 'on' : '') + '">' + L.top + '</button>';
+  $('regs').style.display = (Tb.regions || cur === 'veille') ? '' : 'none';
+  if (cur === 'veille') $('regs').innerHTML = TOPICS.map(t => '<button class="' + (S.topic === t.id ? 'on' : '') + '" data-topic="' + esc(t.id) + '">' + esc(t.name) + '<span data-edit="' + esc(t.id) + '" title="Modifier · تعديل">✎</span>' + (TOPICS.length > 1 ? '<span data-del="' + esc(t.id) + '" title="Supprimer · حذف">×</span>' : '') + '</button>').join('') + '<button data-addtopic="1">＋ Thème · موضوع</button>';
+  else $('regs').innerHTML = Tb.regions
+    ? '<button class="' + (S.region < 0 ? 'on' : '') + '" data-r="-1">' + L.allReg + '</button>' + REGIONS.map((r, i) => '<button class="' + (S.region === i ? 'on' : '') + '" data-r="' + i + '">' + esc(Tb.lang === 'ar' ? r.ar : r.fr) + '</button>').join('')
+    : '';
+}
+function drawTicker(){
+  const S = ST[cur], Tb = TABS[cur], L = T[Tb.lang];
+  const top = [...S.stories].sort((a, b) => b.date - a.date).slice(0, 12);
+  $('tick').hidden = !top.length;
+  const sig = cur + top.map(s => s.lead.link).join('|');
+  if (sig === S.tkSig && $('tkt').childElementCount) return;
+  S.tkSig = sig;
+  $('tkl').textContent = L.tick;
+  const html = top.map(s => '<a class="tk-i" href="' + esc(s.lead.link) + '" target="_blank" rel="noopener noreferrer">' + esc(s.lead.title) + '</a>').join('');
+  $('tkt').innerHTML = html + html;
+  $('tkt').style.setProperty('--d', Math.max(50, Math.round(top.reduce((a, s) => a + s.lead.title.length, 0) / 7)) + 's');
+}
+function draw(force){
+  const Tb = TABS[cur], S = ST[cur], L = T[Tb.lang];
+  document.body.dataset.tab = cur;
+  document.body.classList.toggle('rtl', Tb.dir === 'rtl');
+  $('view').dir = Tb.dir; $('tick').dir = Tb.dir;
+  $('q').placeholder = L.search;
+  drawBars(); drawTicker();
+  const list = visible(cur);
+  const sig = cur + '|' + S.shown + '|' + (S.busy && !S.loaded) + '|' + list.map(x => x.lead.link + x.n).join(',');
+  const skip = !force && sig === S.sig; S.sig = sig;
+  if (skip){} else if (!list.length){
+    $('out').innerHTML = (S.busy && !S.loaded) ? '<div class="layout"><div class="sk"></div><div class="sk"></div></div><div class="grid">' + '<div class="sk"></div>'.repeat(6) + '</div>'
+                       : '<div class="empty">' + L.empty + '</div>';
+  } else {
+    let h = 0;                                   /* une à la une avec image parmi les plus récentes */
+    for (let i = 0; i < Math.min(list.length, 4); i++) if (list[i].img){ h = i; break; }
+    const hero = list[h], rest = list.filter((_, i) => i !== h);
+    const side = rest.slice(0, 6), grid = rest.slice(6, 6 + S.shown);
+    $('out').innerHTML = '<div class="layout">' + heroHtml(hero, L) + liveHtml(side, L) + '</div>' +
+      (grid.length ? '<div class="grid">' + grid.map(s => cardHtml(s, L)).join('') + '</div>' : '') +
+      (rest.length - 6 > S.shown ? '<button class="more" data-more="1">' + L.more + '</button>' : '');
+  }
+  $('dt').textContent = new Date().toLocaleDateString(L.loc, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  $('upd').textContent = S.last ? L.upd + ' ' + hhmm(SNAP && SNAP.t ? SNAP.t : S.last, L) + ' · ' + S.stories.length + ' ' + L.topics : '';
+  $('bRef').textContent = S.busy ? '…' : '↻'; $('bRef').disabled = S.busy;
+  $('msg').textContent = S.busy ? L.load + ' ' + S.done + '/' + feedsOf(cur).length + '…' : (!S.loaded && S.tried && !S.last ? L.fail : '');
+}
+
+async function refresh(tab){
+  tab = tab || cur;
+  const S = ST[tab], veille = tab === 'veille';
+  if (S.busy && !veille) return;
+  const run = S.run = (S.run || 0) + 1;          /* un nouveau lancement (changement de thème) annule le précédent */
+  S.busy = true; S.done = 0; let ok = 0;
+  if (tab === cur) draw();
+  const queue = [...feedsOf(tab)].sort((a, b) => (b.g ? 1 : 0) - (a.g ? 1 : 0));
+  await Promise.all(Array.from({length: veille ? (EXT ? 28 : 16) : (EXT ? 12 : CONCURRENCY)}, async () => {
+    while (queue.length && S.run === run){
+      const f = queue.shift();
+      try { const r = await loadFeed(f, veille); if (S.run === run || !S.byFeed[f.id]){ S.byFeed[f.id] = r; } ok++; } catch(e){}
+      if (S.run !== run) return;
+      S.done++; schedule(tab);
+    }
+  }));
+  if (S.run !== run) return;
+  if (S.timer){ clearTimeout(S.timer); S.timer = 0; }
+  S.busy = false; S.tried = true; if (ok) S.last = Date.now();
+  rebuild(tab);
+  if (ok) saveCache(tab);
+  if (tab === cur) draw();
+}
+function switchTab(tab){
+  cur = tab; ST[tab].shown = PAGE; $('q').value = ST[tab].q; draw();
+  if (!ST[tab].last || Date.now() - ST[tab].last > REFRESH_MIN * 60000) refresh(tab);
+}
+
+/* événements */
+$('tabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b && b.dataset.t !== cur) switchTab(b.dataset.t); });
+function setTopic(id, force){ const S = ST.veille; S.topic = id; S.shown = PAGE; loadVeilleCache(curTopic()); rebuild('veille'); draw(); if (force || (!S.busy && (!S.last || Date.now() - S.last > REFRESH_MIN * 60000))) refresh('veille'); }
+function delTopic(id){
+  if (TOPICS.length <= 1) return;
+  const t = TOPICS.find(x => x.id === id); if (!t || !confirm('Supprimer « ' + t.name + ' » ?\nحذف هذا الموضوع؟')) return;
+  TOPICS.splice(TOPICS.indexOf(t), 1); saveTopics();
+  if (ST.veille.topic === id) setTopic(TOPICS[0].id); else draw();
+}
+function openEditor(id){
+  const old = id ? TOPICS.find(t => t.id === id) : null;
+  const st = old ? {name: old.name, kws: old.kws.map(x => ({k: x.k, g: !!x.g})), sel: new Set(old.sel)}
+                 : {name: '', kws: [{k: '', g: false}], sel: new Set(NAT_IDS)};
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = '<div class="md" role="dialog" aria-modal="true"><h3>' + (old ? 'Modifier le thème · تعديل الموضوع' : 'Nouveau thème · موضوع جديد') + '</h3>' +
+    '<label>Nom · التسمية</label><input id="eN" autocomplete="off" placeholder="ex : FAR / الدرك الملكي">' +
+    '<label>Mots-clés · الكلمات المفتاحية <small>— un champ par mot ou expression · coller une liste (virgules / lignes) crée plusieurs champs · <b>G</b> = chercher aussi dans Google Actualités</small></label>' +
+    '<div id="eK"></div><button type="button" class="sm" id="eAdd">＋ كلمة · Mot-clé</button>' +
+    '<label>Flux (sources) · المصادر <span id="eCnt"></span></label>' +
+    '<input id="eS" type="search" autocomplete="off" placeholder="Filtrer les flux… · بحث في المصادر"><div id="eF" class="fl"></div>' +
+    '<div class="ac"><button type="button" id="eX">Annuler · إلغاء</button><button type="button" class="main" id="eOk">Enregistrer · حفظ</button></div></div>';
+  document.body.appendChild(ov);
+  const q = s => ov.querySelector(s);
+  q('#eN').value = st.name;
+  const close = () => ov.remove();
+  const rK = () => {
+    q('#eK').innerHTML = st.kws.map((x, i) => '<div class="kr"><input data-i="' + i + '" dir="auto" autocomplete="off" value="' + esc(x.k) + '" placeholder="كلمة / mot-clé"><label class="gl" title="Google Actualités"><input type="checkbox" data-g="' + i + '"' + (x.g ? ' checked' : '') + '>G</label><button type="button" class="x" data-rm="' + i + '" title="Supprimer">×</button></div>').join('');
+  };
+  const rCnt = () => { q('#eCnt').textContent = '(' + st.sel.size + ' ✓)'; };
+  const rF = () => {
+    const f = norm(q('#eS').value.trim());
+    q('#eF').innerHTML = CATALOG.map((c, gi) => {
+      const list = c.feeds.filter(x => !f || norm(x.name).includes(f)); if (!list.length) return '';
+      const n = c.feeds.filter(x => st.sel.has(x.id)).length;
+      return '<details' + (f || n ? ' open' : '') + '><summary>' + esc(c.g) + ' <em>' + n + '/' + c.feeds.length + '</em><span class="gb"><button type="button" data-all="' + gi + '">tout</button><button type="button" data-none="' + gi + '">aucun</button></span></summary><div class="fg">' +
+        list.map(x => '<label><input type="checkbox" data-f="' + esc(x.id) + '"' + (st.sel.has(x.id) ? ' checked' : '') + '>' + esc(x.name) + '</label>').join('') + '</div></details>';
+    }).join('');
+    rCnt();
+  };
+  rK(); rF();
+  ov.addEventListener('click', e => {
+    if (e.target === ov){ close(); return; }
+    const t = e.target;
+    if (t.id === 'eX'){ close(); return; }
+    if (t.id === 'eAdd'){ st.kws.push({k: '', g: false}); rK(); const ins = ov.querySelectorAll('#eK input[data-i]'); ins[ins.length - 1].focus(); return; }
+    if (t.dataset.rm != null){ st.kws.splice(+t.dataset.rm, 1); if (!st.kws.length) st.kws.push({k: '', g: false}); rK(); return; }
+    const f = q('#eS').value.trim() ? norm(q('#eS').value.trim()) : '';
+    const grp = k => CATALOG[+k].feeds.filter(x => !f || norm(x.name).includes(f));
+    if (t.dataset.all != null){ e.preventDefault(); grp(t.dataset.all).forEach(x => st.sel.add(x.id)); rF(); return; }
+    if (t.dataset.none != null){ e.preventDefault(); grp(t.dataset.none).forEach(x => st.sel.delete(x.id)); rF(); return; }
+    if (t.id === 'eOk'){
+      const kws = []; const seen = new Set();
+      st.kws.forEach(x => { const k = x.k.trim(); if (k && !seen.has(k.toLowerCase())){ seen.add(k.toLowerCase()); kws.push({k, g: x.g}); } });
+      if (!kws.length){ alert('Ajoutez au moins un mot-clé.\nأضف كلمة مفتاحية واحدة على الأقل.'); return; }
+      const sel = [...st.sel].filter(i => CATMAP[i]);
+      if (!sel.length && !kws.some(x => x.g)){ alert('Cochez au moins un flux (ou « G » sur un mot-clé).\nاختر مصدرا واحدا على الأقل.'); return; }
+      const name = q('#eN').value.trim() || kws[0].k;
+      let tp = old;
+      if (tp){ tp.name = name; tp.kws = kws; tp.sel = sel; }
+      else { tp = {id: 't' + Date.now().toString(36), name, kws, sel}; TOPICS.push(tp); }
+      regTopic(tp); saveTopics(); close(); setTopic(tp.id, true);
+    }
+  });
+  ov.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.g != null) st.kws[+t.dataset.g].g = t.checked;
+    else if (t.dataset.f != null){ t.checked ? st.sel.add(t.dataset.f) : st.sel.delete(t.dataset.f); rCnt(); }
+  });
+  ov.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.i != null) st.kws[+t.dataset.i].k = t.value;
+    else if (t.id === 'eS') rF();
+  });
+  ov.addEventListener('paste', e => {
+    const t = e.target; if (t.dataset.i == null) return;
+    const txt = (e.clipboardData || window.clipboardData).getData('text');
+    if (!/[\n\r,،;]/.test(txt)) return;
+    e.preventDefault();
+    const parts = txt.split(/[\n\r,،;]+/).map(x => x.trim()).filter(Boolean);
+    const i = +t.dataset.i;
+    if (!st.kws[i].k.trim()) st.kws.splice(i, 1, ...parts.map(k => ({k, g: false}))); else st.kws.splice(i + 1, 0, ...parts.map(k => ({k, g: false})));
+    rK();
+  });
+  ov.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ close(); return; }
+    if (e.key === 'Enter' && e.target.dataset && e.target.dataset.i != null){ e.preventDefault(); const i = +e.target.dataset.i; st.kws.splice(i + 1, 0, {k: '', g: false}); rK(); ov.querySelectorAll('#eK input[data-i]')[i + 1].focus(); }
+  });
+  q('#eN').focus();
+}
+$('regs').addEventListener('click', e => {
+  const d = e.target.closest('[data-del]'); if (d){ delTopic(d.dataset.del); return; }
+  const ed = e.target.closest('[data-edit]'); if (ed){ openEditor(ed.dataset.edit); return; }
+  const tp = e.target.closest('[data-topic]'); if (tp){ setTopic(tp.dataset.topic); return; }
+  if (e.target.closest('[data-addtopic]')){ openEditor(); return; }
+  const b = e.target.closest('[data-r]'); if (b){ ST[cur].region = +b.dataset.r; ST[cur].shown = PAGE; draw(); }
+});
+$('sort').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b){ ST[cur].sort = b.dataset.s; ST[cur].shown = PAGE; draw(); } });
+$('out').addEventListener('click', e => { if (e.target.closest('[data-more]')){ ST[cur].shown += PAGE; draw(); } });
+let qt; $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { ST[cur].q = e.target.value; ST[cur].shown = PAGE; draw(); }, 180); });
+$('bRef').addEventListener('click', () => refresh(cur));
+document.addEventListener('error', e => {     /* image cassée : 1) proxy d'images 2) vignette de remplacement */
+  const t = e.target; if (!t || t.tagName !== 'IMG' || !t.parentNode) return;
+  if (!t.dataset.r){ t.dataset.r = '1'; t.src = 'https://wsrv.nl/?w=720&url=' + encodeURIComponent(t.getAttribute('src')); return; }
+  const p = t.parentNode;
+  if (p.classList.contains('th')) p.remove(); else { p.classList.add('ph'); t.remove(); }
+}, true);
+
+/* démarrage : dernier contenu connu tout de suite, puis actualisation */
+Object.keys(TABS).forEach(k => {
+  if (k === 'veille') return;
+  try {
+    const c = JSON.parse(localStorage.getItem('actus6_' + k) || 'null');
+    const ok = new Set(TABS[k].feeds.map(f => f.id));
+    if (c && c.items && c.items.length){
+      c.items.forEach(i => { if (ok.has(i.src)) (ST[k].byFeed[i.src] || (ST[k].byFeed[i.src] = [])).push(i); });
+      ST[k].last = c.t || 0; rebuild(k);
+    }
+  } catch(e){}
+});
+TOPICS.forEach(loadVeilleCache); rebuild('veille');
+['actus_cache', 'actus3_world', 'actus3_mafr', 'actus3_maar', 'actus4_world', 'actus4_mafr', 'actus4_maar', 'actus4_local', 'actus4_veille', 'actus5_topics', 'actus4_topics'].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+switchTab('world');
+/* préchargement en arrière-plan de tous les onglets : tout est déjà rempli quand on clique */
+(async () => {
+  await Promise.all([refresh('mafr'), refresh('maar')]);
+  await Promise.all([refresh('local'), refresh('veille')]);
+})();
+setInterval(() => refresh(cur), REFRESH_MIN * 60000);
+setInterval(() => Object.keys(TABS).forEach(k => { if (k !== cur && !ST[k].busy && Date.now() - ST[k].last > 10 * 60000) refresh(k); }), 2 * 60000);
+setInterval(() => { if (!document.hidden) draw(true); }, 60000);   /* « il y a X min » reste à jour */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - ST[cur].last > 2 * 60000) refresh(cur); });
+
+/* ===================== ÉCRAN D'ATTENTE (splash) : pendant que les onglets se chargent en arrière-plan ===================== */
+(function(){
+  const sp = $('splash'); if (!sp) return;
+  document.body.style.overflow = 'hidden';
+  const cv = $('spC'), cx = cv.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, dpr = 1, nodes = [], cols = [], raf = 0, t0 = performance.now(), dead = false;
+  const GLY = 'アイウエオ01<>{}/\\|=+*#$%&؟ابتثجحخدذرزسشصضطظعغفقكلمنهوي0123456789ABCDEFAI';
+  function size(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = cv.width = Math.floor(innerWidth * dpr); H = cv.height = Math.floor(innerHeight * dpr);
+    const n = Math.max(38, Math.min(90, Math.floor(innerWidth / 16)));
+    nodes = Array.from({length: n}, () => ({x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .45 * dpr, vy: (Math.random() - .5) * .45 * dpr, r: (1 + Math.random() * 1.8) * dpr, h: Math.random() < .5 ? 187 : 305}));
+    const cw = 18 * dpr; cols = Array.from({length: Math.ceil(W / cw)}, (_, i) => ({x: i * cw, y: Math.random() * H, v: (1.2 + Math.random() * 2.8) * dpr, l: 6 + Math.floor(Math.random() * 14)}));
+  }
+  size(); addEventListener('resize', size);
+  function frame(now){
+    if (dead) return;
+    const tt = (now - t0) / 1000;
+    cx.fillStyle = '#05070f'; cx.fillRect(0, 0, W, H);
+    const g = cx.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.max(W, H) * .7);
+    g.addColorStop(0, 'rgba(20,40,90,.55)'); g.addColorStop(.6, 'rgba(10,14,40,.25)'); g.addColorStop(1, 'rgba(5,7,15,0)');
+    cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+    /* grille en perspective */
+    cx.strokeStyle = 'rgba(0,229,255,.10)'; cx.lineWidth = 1 * dpr;
+    const hz = H * .62, off = (tt * 40 * dpr) % (40 * dpr);
+    for (let i = 0; i < 14; i++){ const y = hz + Math.pow(i + off / (40 * dpr), 2.1) * 3.2 * dpr; if (y > H) break; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
+    for (let i = -12; i <= 12; i++){ cx.beginPath(); cx.moveTo(W / 2 + i * 14 * dpr, hz); cx.lineTo(W / 2 + i * 120 * dpr, H); cx.stroke(); }
+    /* pluie de code */
+    cx.font = (14 * dpr) + 'px ui-monospace,Menlo,Consolas,monospace';
+    for (const c of cols){
+      for (let k = 0; k < c.l; k++){
+        const yy = c.y - k * 16 * dpr; if (yy < -20 || yy > H + 20) continue;
+        const a = (1 - k / c.l) * (k === 0 ? .95 : .35);
+        cx.fillStyle = k === 0 ? 'rgba(220,255,255,' + a + ')' : 'rgba(0,229,255,' + a * .6 + ')';
+        cx.fillText(GLY[(Math.floor(tt * 8) + k * 7 + (c.x | 0)) % GLY.length], c.x, yy);
+      }
+      c.y += c.v; if (c.y - c.l * 16 * dpr > H){ c.y = -Math.random() * H * .5; c.v = (1.2 + Math.random() * 2.8) * dpr; }
+    }
+    /* réseau neuronal */
+    const D = 150 * dpr;
+    for (const n of nodes){ n.x += n.vx; n.y += n.vy; if (n.x < 0 || n.x > W) n.vx *= -1; if (n.y < 0 || n.y > H) n.vy *= -1; }
+    for (let i = 0; i < nodes.length; i++){
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++){
+        const b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+        if (d < D * D){ cx.strokeStyle = 'hsla(' + a.h + ',100%,65%,' + (1 - Math.sqrt(d) / D) * .42 + ')'; cx.lineWidth = dpr * .8; cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); cx.stroke(); }
+      }
+    }
+    for (const n of nodes){ cx.fillStyle = 'hsla(' + n.h + ',100%,70%,.95)'; cx.shadowColor = 'hsl(' + n.h + ',100%,60%)'; cx.shadowBlur = 10 * dpr; cx.beginPath(); cx.arc(n.x, n.y, n.r, 0, 6.2832); cx.fill(); }
+    cx.shadowBlur = 0;
+    if (!reduce) raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+
+  /* statut des onglets */
+  const NAMES = {world: 'Monde', mafr: 'Maroc · FR', maar: 'المغرب · AR', local: 'محلي', veille: 'رصد · Veille'};
+  const keys = Object.keys(NAMES);
+  $('spS').innerHTML = keys.map(k => '<span data-k="' + k + '">' + NAMES[k] + '</span>').join('');
+  const prog = k => { const S = ST[k]; if (!S.busy && S.tried) return 1; if (!S.busy) return 0; const n = feedsOf(k).length || 1; return Math.min(.97, S.done / n); };
+  const LOG = ['init neural-core …', 'connexion aux sources RSS …', 'handshake proxies …', 'analyse des mots-clés …', 'indexation des titres …', 'tri par pertinence …', 'regroupement des doublons …', 'préparation de l’interface …'];
+  let li = 0, shown = 0, ready = false;
+  const must = ['world', 'mafr', 'maar', 'local'];
+  const t = setInterval(() => {
+    const elapsed = performance.now() - t0;
+    let sum = 0, done = 0, total = 0;
+    keys.forEach(k => {
+      const p = prog(k), el = sp.querySelector('[data-k="' + k + '"]');
+      sum += p * (k === 'veille' ? 1 : 2); total += (k === 'veille' ? 1 : 2);
+      el.className = p >= 1 ? 'ok' : (p > 0 || ST[k].busy ? 'run' : '');
+      if (p >= 1) done++;
+    });
+    const target = Math.min(100, Math.round(sum / total * 100));
+    shown = Math.max(shown, Math.min(target, shown + 4));              /* progression fluide, jamais en arrière */
+    $('spB').style.width = shown + '%'; $('spP').textContent = shown + '%'; $('spN').textContent = done + ' / ' + keys.length;
+    if (li < LOG.length && (elapsed / 900 | 0) >= li){ $('spL').textContent = '> ' + LOG[li++]; }
+    if (elapsed > 2500) $('spK').classList.add('on');
+    ready = ST.world.stories.length >= 6 || prog('world') >= 1;
+    if ((ready && elapsed > 1800) || elapsed > 8000) leave();
+  }, 250);
+  function leave(){
+    if (dead) return; dead = true; clearInterval(t);
+    $('spB').style.width = '100%'; $('spP').textContent = '100%'; $('spL').textContent = '> système prêt ✓';
+    sp.classList.add('out'); document.body.style.overflow = '';
+    setTimeout(() => { cancelAnimationFrame(raf); removeEventListener('resize', size); sp.remove(); }, 1000);
+  }
+  $('spK').addEventListener('click', leave);
+})();
+if (EXT){ const ft = document.querySelector('footer'); if (ft) ft.textContent += ' · Mode extension : lecture directe des flux RSS.'; }
+</script>
+</body>
+</html>
